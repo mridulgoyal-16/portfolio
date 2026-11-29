@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=159">
+<link rel="stylesheet" href="styles.css?v=164">
 </head>
 <body>
 
@@ -200,8 +200,10 @@
 
   <!-- About ------------------------------------------------------ -->
   <section class="panel about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
-    <div class="about-col">
-      <!-- Above the intro, as short labels rather than the address itself. -->
+    <!-- Links and prose in one box: the photo beside them is sized to this,
+         so it runs from the first link to the end of the second paragraph. -->
+    <div class="about-intro">
+      <!-- Above the prose, as short labels rather than the address itself. -->
       <ul class="contacts">
         <li><a href="mailto:mridulgoyal1699@gmail.com">Email</a></li>
         <li><a href="https://drive.google.com/file/d/1CcWhSsP36dGcBqtkCYBRir35ng5uBX4z/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a></li>
@@ -215,7 +217,7 @@
 
       <p>I take the work seriously, and believe that good ideas come from
         ruthlessly dissing the bad ones first.</p>
-
+    </div>
 
 
       <!-- Company, what I did there, and the mark on the right. No years:
@@ -258,12 +260,17 @@
 
     </div>
 
-    <img class="about-photo" src="assets/portrait.jpg" alt="Mridul Goyal"
-         width="676" height="900" loading="lazy" decoding="async">
+    <!-- The frame is what the grid measures; the picture inside it is taken
+         out of flow, so the row's height comes from the intro rather than
+         from the image's own proportions. -->
+    <div class="about-figure">
+      <img class="about-photo" src="assets/portrait.jpg" alt="Mridul Goyal"
+           width="676" height="900" loading="lazy" decoding="async">
+    </div>
   </section>
 
 </main>
 
-<script src="script.js?v=159"></script>
+<script src="script.js?v=164"></script>
 </body>
 </html>

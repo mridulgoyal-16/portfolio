@@ -20,7 +20,7 @@
      chrome text. Derived, not measured — typed as a constant it went stale
      the moment --chrome changed, and the rail slid out of line. */
   --masthead-h: calc(28px + (var(--chrome) * 1.5));
-  --main-top:   104px;
+  --main-top:   180px;
   --col:        clamp(24px, 18vw, 259px);   /* the content column's left   */
   --col-max:    923px;
 
@@ -448,25 +448,39 @@ main {
 
 /* Prose on the left, the photo on the right. align-items: start keeps the
    picture at the top rather than stretching it down the whole column. */
+/* Two rows: the intro beside the photo, the history under it running the
+   full measure. The photo is in row one only, so the row's height — set by
+   the intro — is the photo's height. */
 .about {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
-  align-items: start;
-  gap: 64px;
+  column-gap: 64px;
 }
 
-.about-col { max-width: 58ch; }
+.about-intro { grid-column: 1; grid-row: 1; max-width: 58ch; }
+.history     { grid-column: 1; grid-row: 2; }
 
-/* The source is 3:4 already, so the ratio here only guards against a later
-   photo of some other shape stretching the column. */
+
+
+.about-figure {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  align-self: stretch;
+}
+
+/* Absolute, so the image contributes no height of its own and the row is
+   measured from the intro beside it; cover then crops the portrait to
+   whatever that height turns out to be. */
 .about-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
+  height: 100%;
   object-fit: cover;
 }
 
-.about-col p {
+.about-intro p {
   margin: 0 0 22px;
   font-size: 17px;
   line-height: 1.65;
@@ -476,7 +490,7 @@ main {
 /* :first-of-type, not :first-child — the links list sits above the prose
    now, so the lead paragraph is no longer the column's first child and the
    old selector quietly stopped matching. */
-.about-col p:first-of-type { color: var(--ink); }
+.about-intro p:first-of-type { color: var(--ink); }
 
 /* Name, what I did under it, mark on the right. The middle column is the
    flexible one, so a long company name wraps rather than pushing the logo
@@ -640,10 +654,22 @@ main {
   .projects { gap: 40px 24px; margin-top: 48px; }
   .gallery  { column-count: 2; margin-top: 48px; }
 
+  /* One column. The explicit row and column placement has to be released
+     too, or the intro and the picture are both told to sit in row 1 of a
+     grid that now has a single track, and they stack on top of each other. */
+  .about { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+
+  .about-intro,
+  .about-figure,
+  .history { grid-column: 1; grid-row: auto; }
+
+  /* The ratio comes back here: with nothing beside it to take its height
+     from, the frame needs a shape of its own. */
+  .about-figure { order: -1; max-width: 260px; aspect-ratio: 3 / 4; }
 }
 
 @media (max-width: 620px) {
-  .history li { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; font-size: 16px; }
+  .history-row { gap: 16px; }
   .quicklinks { gap: 14px; }
 
   .meta { grid-template-columns: minmax(0, 1fr); gap: 20px; }
