@@ -20,7 +20,7 @@
      chrome text. Derived, not measured — typed as a constant it went stale
      the moment --chrome changed, and the rail slid out of line. */
   --masthead-h: calc(28px + (var(--chrome) * 1.5));
-  --main-top:   180px;
+  --main-top:   220px;
   --col:        clamp(24px, 18vw, 259px);   /* the content column's left   */
   --col-max:    923px;
 
@@ -190,9 +190,7 @@ img { max-width: 100%; }
   transition: color 0.2s var(--ease);
 }
 
-/* Ink, not accent — the same as the wordmark beside them and the tabs in
-   the rail. The orange is kept for the cursor and the selected tab. */
-.quicklinks a:hover { color: var(--ink); }
+.quicklinks a:hover { color: var(--accent); }
 
 .quicklinks a:focus-visible {
   outline: 2px solid var(--accent);
@@ -207,7 +205,7 @@ img { max-width: 100%; }
   text-decoration: none;
   transition: color 0.2s var(--ease);
 }
-.wordmark:hover { color: var(--ink); }
+.wordmark:hover { color: var(--accent); }
 
 /* Fixed, so the sections stay reachable however far the work scrolls. */
 .rail {
@@ -234,7 +232,7 @@ img { max-width: 100%; }
   transition: color 0.2s var(--ease);
 }
 
-.rail-item:hover { color: var(--ink); }
+.rail-item:hover { color: var(--accent); }
 
 .rail-item[aria-selected="true"] { color: var(--accent); }
 
@@ -327,7 +325,7 @@ main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px 40px;
-  margin: 56px 0 0;
+  margin: 36px 0 0;
 }
 
 .meta--stack {
@@ -410,7 +408,13 @@ main {
   font-size: 15px;
 }
 
-.project-name { color: var(--ink); }
+.project-name {
+  color: var(--ink);
+  transition: color 0.2s var(--ease);
+}
+
+.project-link:hover .project-name,
+.project-link:focus-visible .project-name { color: var(--accent); }
 .project-sep,
 .project-note { color: var(--ink-35); }
 
@@ -603,7 +607,7 @@ main {
   transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
-.filter:hover:not([disabled]) { color: var(--ink); }
+.filter:hover:not([disabled]) { color: var(--accent); }
 
 .filter.is-on {
   background: var(--accent);
