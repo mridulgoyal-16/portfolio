@@ -1,1499 +1,656 @@
 /* ---------------------------------------------------------------
-   Mridul Goyal — portfolio
-   Figma: Yuzen profiles & features → "Portfolio/case studies" (823:1708)
+   Mridul Goyal — portfolio, third direction.
+
+   A quiet page with a loud pointer: a narrow rail of section names on
+   the left, one wide column of work on the right, and a custom cursor
+   that names what each thing will do before you click it.
    --------------------------------------------------------------- */
 
 :root {
-  /* Figma variables */
-  --content-primary:   #222222;
-  --content-secondary: #717171;
-  --content-tertiary:  #919191;
-  --surface-secondary: #f7f7f7;
-  --border-primary:    #e8e8e8;
+  --ink:        #32404f;             /* everything reads at this weight    */
+  --ink-55:     rgba(50, 64, 79, 0.55);
+  --ink-35:     rgba(50, 64, 79, 0.35);
+  --paper:      #faf9f7;
+  --accent:     #e65f2e;
+  --rule:       rgba(50, 64, 79, 0.12);
 
-  /* page-specific values from the frame */
-  --ink:            #323232;
-  --ink-nav:        #2d2d2d;
-  /* Both greys clear WCAG AA (4.5:1) on white. The frame's #bababa measured
-     1.94:1 and #777 measured 4.48:1 — a hair under. Anything lighter than
-     #767676 cannot pass on white at this text size. */
-  --ink-muted:      #757575;   /* 4.61:1 — tab unselected; role line; quiet labels */
-  --tab-on:         #000000;   /* tab, hover + selected (Figma specs #2d2d2d) */
-  --ink-year:       #595959;   /* 7.00:1 — company names, social links */
-  --rule:           #dbdbdb;
+  --rail:       24px;                /* the name and the rail sit here     */
+  --chrome:     16px;                /* wordmark, masthead links, tabs      */
+  /* The masthead's own height: its 28px of top padding plus one line of
+     chrome text. Derived, not measured — typed as a constant it went stale
+     the moment --chrome changed, and the rail slid out of line. */
+  --masthead-h: calc(28px + (var(--chrome) * 1.5));
+  --main-top:   104px;
+  --col:        clamp(24px, 18vw, 259px);   /* the content column's left   */
+  --col-max:    923px;
 
-  --gutter:         300px;  /* header / nav */
-  --gutter-work:    284px;  /* work grid — cards add their own 16px, so their
-                               text still lands flush at 300 */
-  /* Every card shape: the mobile cards, the D2 desktop cards, and D1's
-     travelling pill, which is the same box drawn behind the card. */
-  --card-radius:    8px;
-  --panel-w:        676px;
-  --panel-ar:       676 / 384;   /* unitless — aspect-ratio rejects lengths */
+  --ease:       cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  --ease-spring: cubic-bezier(0.34, 1.30, 0.64, 1);
-  --ease-out:    cubic-bezier(0.22, 0.61, 0.36, 1);
-
-  /* The raised look, shared by the travelling highlight on desktop and the
-     selected card on mobile — one definition so they cannot drift apart. */
-  --glass-edge: #f4f4f6;
-  --glass-fill: linear-gradient(#ffffff 0%, #fafafa 100%);
-  --glass-shadow:
-    #ffffff 0 2px 4px inset,
-    rgba(255, 255, 255, 0.5) 0 -4px 4px inset,
-    #ffffff 0 -4px 16px inset,
-    rgba(111, 111, 117, 0.07) 0 4px 10px inset,
-    rgba(53, 53, 79, 0.4) 0 4px 14px -10px,
-    rgba(53, 53, 79, 0.1) 0 11px 28px -10px;
+  --ui:   "Satoshi", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Helvetica, Arial, sans-serif;
+  --display: "Libre Baskerville", Georgia, "Times New Roman", serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+
+/* A tint of the accent rather than a flat fill, so the grain still shows
+   through what you have highlighted. */
+::selection      { background: rgba(230, 95, 46, 0.11); color: var(--accent); }
+::-moz-selection { background: rgba(230, 95, 46, 0.11); color: var(--accent); }
 
 html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: var(--ink);
-  font-family: "Satoshi", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-img { max-width: 100%; display: block; }
-
-
-/* ---------------------------------------------------------------
-   Header
-   --------------------------------------------------------------- */
-
-.header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;                              /* profile picture → name */
-  /* 76 + the nav's own 24px of top padding = the 100px the frame puts
-     between "Designer @ Yulu" and the tabs. */
-  padding: 100px var(--gutter) 76px;
-}
-
-/* avatar_new.png is a square illustration sitting on its own disc — recoloured
-   from the frame's pink to white, so it reads as the page background. It needs
-   no cropping, unlike the photo it replaced; the circle here only clips the
-   corners of the source PNG. */
-:root { --avatar-size: 70px; }
-
-.avatar {
-  flex: none;
-  width: var(--avatar-size);
-  height: var(--avatar-size);
-  border-radius: 50%;
-  overflow: hidden;
-}
-
-.avatar img { width: 100%; height: 100%; }
-
-.identity { display: flex; flex-direction: column; gap: 8px; }
-
-.name {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.role {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 500;
+  padding: 0 24px 160px;
+  font-family: var(--ui);
+  font-size: 15px;
   line-height: 1.5;
-  color: var(--ink-muted);
-}
-
-.role-link {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-position: from-font;
-  transition: color 0.2s var(--ease-out);
-}
-
-.role-link:hover { color: var(--tab-on); }
-
-
-/* ---------------------------------------------------------------
-   Nav
-   --------------------------------------------------------------- */
-
-/* Tab underline to the top of the panel's first BOX is 36px: the nav's 12px
-   bottom padding plus 24px here. On Work the box is the hover rectangle, so
-   its text sits a further 16px in — the card's own padding. */
-:root {
-  --panel-top: 24px;
-  --nav-h: 73px;        /* measured stuck height */
-}
-
-/* Sticks to the top once the header scrolls past. It needs an opaque
-   background — the work list and preview pass underneath — and a z-index
-   above the travelling pill (0) and the project links (1). */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 54px;
-  padding: 24px var(--gutter) 12px;
-  background: #ffffff;
-}
-
-.nav-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 0 12px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
-
-  /* unselected */
-  color: var(--ink-muted);
-}
-
-/* hover */
-.nav-item:hover { color: var(--tab-on); }
-
-/* selected — the underline takes the text's own colour rather than the
-   quiet grey rule, so the mark reads as part of the word above it. */
-.nav-item[aria-selected="true"] {
-  color: var(--tab-on);
-  border-bottom-color: currentColor;
-}
-
-.nav-item:focus-visible {
-  outline: 2px solid var(--tab-on);
-  outline-offset: 4px;
-}
-
-
-/* ---------------------------------------------------------------
-   Panels
-   --------------------------------------------------------------- */
-
-/* .work sets display:grid, which would otherwise beat the hidden attribute. */
-.panel[hidden] { display: none; }
-
-.panel--soon {
-  padding: var(--panel-top) var(--gutter-work) 200px;
-}
-
-.soon {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--content-tertiary);
-}
-
-
-/* ---------------------------------------------------------------
-   Visuals — masonry gallery
-   --------------------------------------------------------------- */
-
-/* The gallery gets its own, much narrower gutter than the rest of the site:
-   the text columns want the 300px margin for line length, but the artwork
-   wants width. This is the one place the two disagree. */
-.visuals {
-  padding: var(--panel-top) 100px 160px;
-}
-
-/* Grid rather than multicol, because one image spans two columns and
-   column-span only offers "all". The masonry comes from script.js, which
-   converts each image's height into a grid-row span: rows are 1px with no
-   row gap, so a span of N is N pixels tall, and the 36px vertical rhythm
-   comes from each image's own margin instead. */
-.visuals-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 36px;
-  row-gap: 0;
-  grid-auto-rows: 1px;
-  align-items: start;
-  /* The two-column image can only begin on a row where both its columns are
-     free, which strands a hole above it. `dense` lets later single-column
-     images back-fill that hole. It reorders them visually, which is fine
-     here — the gallery has no meaningful sequence. */
-  grid-auto-flow: row dense;
-}
-
-.visuals-grid img {
-  width: 100%;
-  height: auto;
-  margin-bottom: 36px;             /* the vertical half of the 36px rhythm */
-}
-
-/* The only size variation. Nothing is pinned to a column — `dense` packs each
-   piece into the first hole it fits, so the wide ones break the grid up and
-   the rest close in around them. */
-.visuals-grid .is-wide { grid-column: span 2; }
-
-
-/* ---------------------------------------------------------------
-   Work grid
-   --------------------------------------------------------------- */
-
-.work {
-  position: relative;                 /* .glass is positioned against this */
-  display: grid;
-  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;                          /* hover rectangle → thumbnail */
-  /* Asymmetric on purpose: the left is pulled in by the cards' own 16px so
-     their text lands at 300, but nothing offsets the right, so the thumbnail
-     takes the full gutter and its edge lands at 300 too. */
-  padding: var(--panel-top) var(--gutter) 160px var(--gutter-work);
-}
-
-.projects {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  /* Gap between the hover rectangles, not between the text: each card adds
-     16px of its own padding on either side, so text-to-text reads as 40px. */
-  gap: 8px;
-}
-
-.project { display: flex; }
-
-.project-link {
-  position: relative;
-  z-index: 1;                          /* sits above .glass */
-  display: inline-flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  text-decoration: none;
-  color: inherit;
-  border-radius: var(--card-radius);
-}
-
-.project-link:focus-visible {
-  outline: 2px solid var(--ink-nav);
-  outline-offset: 4px;
-}
-
-.project-title {
-  font-size: 16px;
-  font-weight: 500;                    /* Satoshi Medium */
   color: var(--ink);
+  background-color: var(--paper);
+  -webkit-font-smoothing: antialiased;
 }
 
-.project-org {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: var(--ink-year);
-}
-
-/* "Experimental work" — a note rather than a client, so it sits back from the
-   company names. #777 measures 4.48:1 on white, a hair under the 4.5:1 AA
-   line; it was asked for explicitly. #767676 is the lightest grey that passes. */
-.project-org--note { color: #777777; }
-
-/* Card blurb. Mobile only — on desktop the pinned thumbnail carries the
-   weight and the list stays a list. */
-.project-desc { display: none; }
-
-/* Shown only by the card design, on hover. */
-.project-arrow { display: none; }
-
-
-/* ---------------------------------------------------------------
-   Travelling highlight ("liquid glass")
-   Geometry is written by script.js; everything here is skin + easing.
-   --------------------------------------------------------------- */
-
-.glass {
-  position: absolute;
-  top: 0;
-  left: 0;
+/* The grain. A tiny SVG of fractal noise, tiled and held still behind
+   everything — fixed, so it does not slide as the page scrolls, and at a
+   low opacity so it reads as paper rather than static. It is a background
+   on its own layer rather than on <body>, because body's own background
+   would scroll the texture with the content. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0;
-  border-radius: var(--card-radius);
-  border: 1px solid var(--glass-edge);
-  background: var(--glass-fill);
-  box-shadow: var(--glass-shadow);
-  transform-origin: 50% 50%;
-  will-change: transform, width, height, opacity;
-  transition:
-    transform 0.42s var(--ease-spring),
-    width     0.42s var(--ease-spring),
-    height    0.42s var(--ease-spring),
-    opacity   0.20s var(--ease-out);
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
 }
 
-/* First appearance: fade in where it lands, don't fly in from 0,0 */
-.glass.is-placing { transition: none; }
+body > * { position: relative; z-index: 1; }
 
-.glass.is-visible { opacity: 1; }
+img { max-width: 100%; }
 
-/* Soft inner top-light, mirrors nelson's .liquid-glass-highlight */
-.glass-sheen {
+.skip {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  left: -9999px;
+}
+.skip:focus {
+  left: 24px;
+  top: 24px;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+
+/* The pointer --------------------------------------------------- */
+
+/* Hidden at the system level and redrawn here. Only where a real pointer
+   exists: a touch screen has nothing to replace, and `hover: hover` keeps
+   the native cursor on anything that taps. */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
+  body a, body button, body [role="tab"] { cursor: none; }
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  /* Load-bearing. The cursor sits directly under the pointer at the top of
+     the stack, so without this it is the target of every mouseover and the
+     page beneath it is never seen — the label would never open. */
   pointer-events: none;
-  opacity: 0.7;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.9) 0,
-    rgba(255, 255, 255, 0) 28px
-  );
-}
-
-@supports (color: color(display-p3 1 1 1)) {
-  .glass {
-    background: linear-gradient(color(display-p3 1 1 1) 0%, color(display-p3 0.979 0.979 0.981) 100%);
-    border-color: color(display-p3 0.9554 0.9554 0.9646);
-    box-shadow:
-      color(display-p3 1 1 1) 0 2px 4px inset,
-      color(display-p3 1 1 1 / 0.5) 0 -4px 4px inset,
-      color(display-p3 1 1 1) 0 -4px 16px inset,
-      color(display-p3 0.4338 0.4338 0.4566 / 0.07) 0 4px 10px inset,
-      color(display-p3 0.2085 0.2085 0.3025 / 0.4) 0 4px 14px -10px,
-      color(display-p3 0.2085 0.2085 0.3025 / 0.1) 0 11px 28px -10px;
-  }
-}
-
-
-/* ---------------------------------------------------------------
-   Pinned preview
-   --------------------------------------------------------------- */
-
-.preview {
-  position: sticky;
-  top: calc(var(--nav-h) + 24px);   /* clears the stuck nav */
-  justify-self: start;
-  width: 100%;
-  max-width: var(--panel-w);
-  aspect-ratio: var(--panel-ar);
-}
-
-.preview-panel {
-  position: absolute;
-  inset: 0;
-  margin: 0;
+  display: none;                     /* script.js shows it on first move   */
+  align-items: center;
+  gap: 10px;
+  /* The square's own centre, not its corner, sits under the pointer. */
+  transform: translate(-5px, -5px);
   opacity: 0;
-  transform: scale(0.98);
-  filter: blur(8px);
-  pointer-events: none;
-  will-change: opacity, transform, filter;
-  transition:
-    opacity   0.34s var(--ease-out),
-    transform 0.34s var(--ease-out),
-    filter    0.34s var(--ease-out);
+  transition: opacity 0.2s var(--ease);
 }
 
-.preview-panel.is-active {
-  opacity: 1;
-  transform: none;
-  filter: blur(0);
-}
+.cursor.is-on { opacity: 1; }
 
-/* The same hairline the mobile cards use, so a thumbnail whose own edges are
-   near-white still has a shape against the white card. Black held the edge
-   too hard — it read as a frame around the picture rather than its boundary.
-
-   Two details here exist to stop white showing between the picture and that
-   hairline, which is what kept appearing:
-
-   cover, not contain. The box's shape is never exactly the file's — the
-   panel's ratio, a 1px border and sub-pixel layout all nudge it — and
-   contain answers any mismatch with white bars down the long sides. cover
-   fills the box instead and trims the difference, which is well under a
-   pixel at these sizes.
-
-   outline, not border. A border sits INSIDE the box, so the picture is
-   clipped to a corner 1px tighter than the one the border draws, and the
-   card's white shows through the gap along the curve. An outline pulled in
-   by its own width paints over the picture at the box's own edge, with no
-   second radius to disagree with. */
-.preview-panel img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 12px;
-  outline: 1px solid var(--border-primary);
-  outline-offset: -1px;
-}
-
-.preview-soon {
-  width: 100%;
-  height: 100%;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;                    /* matches the real previews */
-  background: var(--surface-secondary);
-  border: 1px solid var(--border-primary);
-  color: var(--content-tertiary);
-  font-size: 18px;
-  font-weight: 500;
-}
-
-
-/* ---------------------------------------------------------------
-   About
-   --------------------------------------------------------------- */
-
-.about {
-  padding: var(--panel-top) var(--gutter) 160px;
-}
-
-.about-intro {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: stretch;            /* the photo card matches the bio's height */
-  gap: 72px;
-}
-
-/* Fixed portrait rectangle. align-self:start opts out of the grid's stretch,
-   so the aspect-ratio below — not the row — decides the height. The bio is
-   what stretches now. */
-.photo {
-  position: relative;
-  align-self: start;
+/* Big at rest, small over anything that does something — the square tucks
+   itself in to get out of the way of what it is pointing at. */
+.cursor-mark {
   flex: none;
-  width: 308px;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  transition: width 0.22s var(--ease), height 0.22s var(--ease);
 }
 
-/* The frame mirrors the shot. The flip has to sit on the window, not the
-   image: the offsets below crop the source in its original orientation, so
-   flipping the image first would frame the wrong half of the room. */
-.photo-window {
-  position: relative;
-  z-index: 1;
-  display: block;
+.cursor.is-live .cursor-mark { width: 8px; height: 8px; }
+
+/* Over plain text the square becomes a bar — the shape a caret has, so it
+   reads as "you can select this" without a native cursor to say so. */
+.cursor.is-text .cursor-mark { width: 3px; height: 22px; }
+
+.cursor-label {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--accent);
+  /* Closed by default. Width is what animates, so the label unrolls from
+     the square rather than appearing beside it. */
+  max-width: 0;
   overflow: hidden;
-  aspect-ratio: 290 / 426;
-  border-radius: 7px;
-  border: 9px solid #ffffff;
-  outline: 1px solid #323840;
-  background: var(--surface-secondary);
-  transform: scaleX(-1);
+  opacity: 0;
+  transition: max-width 0.26s var(--ease), opacity 0.18s var(--ease);
 }
 
-/* Same trick as the old avatar: the shot is a wide room and the subject is a
-   small part of it, so the image is oversized and offset rather than
-   object-fit:cover'd. Framed head-to-knees rather than chest-up, so the
-   window holds a taller slice of the source. All three values are
-   percentages of the window, which now has a fixed shape, so the crop is
-   stable at every width. */
-.photo-window img {
-  position: absolute;
-  width: 326.6%;
-  height: auto;
-  left: -162.5%;
-  top: -117.6%;
-  max-width: none;
+.cursor.is-labelled .cursor-label {
+  max-width: 180px;
+  opacity: 1;
 }
 
-.bio {
+/* Near the right edge the label would run off the window — anything in the
+   top-right corner, the three icons especially. Reversing the row puts the
+   label on the other side of the square; script.js shifts the box so the
+   square itself stays under the pointer either way. */
+.cursor.is-flipped { flex-direction: row-reverse; }
+.cursor.is-flipped .cursor-label { text-align: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor, .cursor-mark, .cursor-label { transition-duration: 0.01ms; }
+}
+
+
+/* Masthead and rail --------------------------------------------- */
+
+.masthead {
   display: flex;
-  flex-direction: column;
-  gap: 24px;                      /* paragraph to paragraph */
-}
-
-.bio p {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: #000000;
-}
-
-/* margin-top:auto eats whatever slack the photo leaves, pinning the logos to
-   the bottom of the card — and it absorbs it HERE rather than spreading it
-   between the paragraphs, which space-between would do. When the text is tall
-   enough to fill the column the auto margin resolves to 0 and .bio's own 24px
-   gap still holds the two apart. */
-.worked { display: flex; flex-direction: column; gap: 16px; margin-top: auto; }
-
-/* Was scoped to .bio to outrank `.bio p`. The block has since moved out of
-   .bio, so the scoped selector stopped matching entirely and the label fell
-   back to the body's ink and weight — and kept the <p>'s default 16px margin,
-   which added to the flex gap above. Unscoped, with those fallback values
-   written down deliberately; .chit-chat-label is kept identical to it. */
-.worked-label,
-.chit-chat-label {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--ink);
-}
-
-.worked-list,
-.socials {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 24px;
+  padding: 28px 0 0 0;
 }
 
-.worked-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
-  /* Same grey as the "Worked with:" label above — the row reads as one
-     unit, and the logos carry the colour. */
-  color: var(--ink-muted);
-}
-
-.worked-logo {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-/* ---------------------------------------------------------------
-   About — contact
-   --------------------------------------------------------------- */
-
-.chit-chat {
+.quicklinks {
   display: flex;
   align-items: center;
-  gap: 40px;
-  margin-top: 90px;
-  padding: 64px 0;
+  gap: 20px;
+  /* The right margin holds the icons off the window edge. The cursor label
+     flips to the left when it runs out of room, and this keeps that flip off
+     the very edge. It goes in the shorthand, not after it — a later
+     `margin: 0` would reset it. */
+  margin: 0 16px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* The mascot stands exactly as tall as the block beside it — "Let's
-   chit-chat." down to the icons:
-     24    label     (16px x 1.5)
-   + 12    gap       (.chit-chat-body's row gap)
-   + 32    email     (the 24px arrow icon sets this, plus 8px of padding)
-   + 12    gap
-   + 25    socials   (the 20px icons' line box)
-   = 105
-   The width is what gets set, because blue05 is 720x768 and the height
-   follows from that: 98 x 768/720 = 105. Flexbox cannot derive this on its
-   own — an <img> contributes its intrinsic size to the row, so stretching it
-   only measures itself, and an out-of-flow 100% resolves against the row's
-   padding box rather than its content. So the sum is done by hand: RE-RUN IT
-   whenever the type scale, the gaps or the icon size change. It has gone
-   stale twice — at 125px it still assumed socials set in text, at 136px it
-   still assumed a 32px gap. */
-.chit-chat-blob {
-  flex: none;
-  width: 98px;
-  height: auto;
+.quicklinks a {
+  font-size: var(--chrome);
+  color: var(--ink-35);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
 }
 
-.chit-chat-body {
+/* Ink, not accent — the same as the wordmark beside them and the tabs in
+   the rail. The orange is kept for the cursor and the selected tab. */
+.quicklinks a:hover { color: var(--ink); }
+
+.quicklinks a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.wordmark {
+  /* 16px: the wordmark, the two links beside it and the three tabs all read
+     from this one size, so the masthead and the rail stay one system. */
+  font-size: var(--chrome);
+  color: var(--ink-55);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.wordmark:hover { color: var(--ink); }
+
+/* Fixed, so the sections stay reachable however far the work scrolls. */
+.rail {
+  position: fixed;
+  /* Level with the first line of whichever panel is open: every panel starts
+     at main's padding-top, so one number aligns the rail on all three. */
+  top: calc(var(--masthead-h) + var(--main-top));
+  left: var(--rail);
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
 }
 
-
-.email {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000000;
-  text-decoration: none;
-}
-
-.arrow {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  display: block;
-  transition: transform 0.32s var(--ease-spring);
-}
-
-.email:hover .arrow { transform: translate(3px, -3px); }
-
-/* Label, address and socials sit on one even rhythm — the 32px column gap
-   with nothing pulling the last row tighter than the one above it. */
-
-.socials a {
-  display: inline-flex;
-  align-items: center;
-  color: var(--ink-year);
-  text-decoration: none;
-  transition: color 0.2s var(--ease-out);
-}
-
-/* The glyph carries the link, but the name stays in the document so the link
-   still has something to announce. Clipped rather than display:none, which
-   would take it out of the accessibility tree along with the pixels. */
-.socials a span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+.rail-item {
+  position: relative;
   padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
   border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--chrome);
+  color: var(--ink-55);
+  transition: color 0.2s var(--ease);
 }
 
-.social-icon {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  display: block;
+.rail-item:hover { color: var(--ink); }
+
+.rail-item[aria-selected="true"] { color: var(--accent); }
+
+/* The marker is a pseudo-element on the selected item, so nothing moves
+   in the flow when the selection changes. */
+.rail-item[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  background: var(--accent);
 }
 
-.socials a:hover { color: var(--tab-on); }
-
-
-/* ---------------------------------------------------------------
-   Responsive
-   --------------------------------------------------------------- */
-
-/* Below ~1300 a 300px gutter leaves the preview column too narrow to read —
-   600px of margin plus the widest card eats the row. Step back to the
-   previous pair so the thumbnail stays usable. */
-@media (max-width: 1300px) {
-  :root { --gutter: 200px; --gutter-work: 184px; }
-  .visuals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 1100px) {
-  :root { --gutter: 48px; --gutter-work: 48px; --panel-top: 72px; }
-  .nav { gap: 36px; }
-  .header { padding-top: 64px; padding-bottom: 64px; }
-
-  /* Hover has no meaning on a touch screen, so the pinned preview column and
-     the travelling pill both go. In their place each project becomes a self
-     contained card: thumbnail, title, blurb. script.js moves the very same
-     <figure> out of #preview and into the card, so nothing loads twice. */
-  .work { grid-template-columns: minmax(0, 1fr); padding-bottom: 96px; }
-  .preview { display: none; }
-  .glass { display: none; }
-
-  .projects { gap: 16px; align-items: stretch; }
-  .project { display: block; }
-
-  /* Resting state: outline only. */
-  .project-link {
-    display: flex;
-    gap: 12px;
-    padding: 16px;
-    background: #ffffff;
-    border: 1px solid var(--border-primary);
-    border-radius: var(--card-radius);
-    transition:
-      box-shadow    0.3s var(--ease-out),
-      border-color  0.3s var(--ease-out),
-      background    0.3s var(--ease-out);
-  }
-
-  /* Selected state: the same raised treatment the pill uses on desktop.
-     script.js gives this to whichever card is nearest the middle of the
-     screen, so scrolling walks the highlight down the list. */
-  .project-link.is-current {
-    border-color: var(--glass-edge);
-    background: var(--glass-fill);
-    box-shadow: var(--glass-shadow);
-  }
-
-  /* The relocated thumbnail. In #preview it is one of five absolutely
-     positioned, cross-fading layers; here it is just a block at the top of
-     the card, sized by the panel's own aspect ratio. */
-  .project-link .preview-panel {
-    position: static;
-    width: 100%;
-    aspect-ratio: var(--panel-ar);
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
-    will-change: auto;
-  }
-
-  /* The client belongs to the desktop list; the blurb replaces it here. */
-  .project-org { display: none; }
-
-  .project-desc {
-    display: block;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--ink-muted);
-  }
-  .visuals { padding: var(--panel-top) var(--gutter) 96px; }
-  /* One column: the wide image has nothing to span, so reset it. */
-  .visuals-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
-  .visuals-grid img { margin-bottom: 16px; }
-  .visuals-grid .is-wide { grid-column: span 1; }
-
-  /* About stacks: photo over bio, and the blob sits above the address. */
-  .about { padding-top: 40px; padding-bottom: 96px; }
-  .about-intro { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-
-  /* Stacked, the photo is narrower than the column it now has to itself. */
-  .photo { justify-self: center; }
-
-  /* Stacked, there is no photo alongside to leave slack, so the auto margin
-     would collapse to the 24px gap. Give the section break back explicitly. */
-  .worked { margin-top: 24px; }
-  .bio { gap: 48px; }
-  /* The company row keeps its 24px at every width — it reads as one
-     block, and 16px ran the names together once the diamonds went. */
-  .socials { gap: 16px; }
-  .chit-chat { margin-top: 56px; padding: 0; }
-}
-
-/* ---------------------------------------------------------------
-   D2 — the desktop treatment. index.html puts .d2 on <body>, so this is
-   what the plain URL renders; ?d=1 drops the class and gives back D1, the
-   earlier design, which is kept only for comparison.
-
-   D1 keeps the list quiet, naming the client under each project and letting
-   the travelling pill and the pinned thumbnail do the work. D2 gives the
-   blurb that slot instead — the client name goes for good, not on hover —
-   and turns each row into a card. Hover then does two things only: the card
-   lifts, and the thumbnail changes.
-
-   Because nothing opens or closes, every card keeps its height and the list
-   never shifts under the cursor.
-
-   The pill is retired here: its raised look now belongs to the card itself,
-   and one highlight travelling behind five bordered cards would only fight
-   with them.
-   --------------------------------------------------------------- */
-
-@media (min-width: 1101px) {
-  .d2 .glass { display: none; }
-
-  /* Narrower page margins than D1 — but the extra room is meant to fall
-     between the card and the thumbnail, not into either of them. The
-     header and the tabs move with the work grid, or they would sit 100px
-     inside a card whose border makes the real margin plain to see. */
-  .d2 { --d2-gutter: 250px; }
-
-  .d2 .header,
-  .d2 .nav,
-  .d2 .about {
-    padding-left: var(--d2-gutter);
-    padding-right: var(--d2-gutter);
-  }
-
-  /* Pulled left by the card's own frame — 16px of padding plus its 1px
-     border — so it is the card's TEXT that lands on the gutter, reading in
-     one line with the name and the tabs. The border then hangs 17px outside
-     that line, which is the intended trade: the words are what the eye
-     tracks, and the card is only a shadow behind them. */
-  .d2 .work {
-    padding-left: calc(var(--d2-gutter) - 17px);
-    padding-right: var(--d2-gutter);
-  }
-
-  /* The thumbnail is given a width of its own rather than taking whatever
-     the column has left, so the card stays put and the slack between the
-     two shows up as gap. min() lets it shrink on a narrower desktop. */
-  .d2 .preview {
-    width: min(570px, 100%);
-    justify-self: end;
-  }
-
-  /* The card holds a set width — without one a max-content column would
-     stretch to the longest blurb and put every one of them on a single
-     line, and nothing would wrap. 310px is the size the column settled at
-     and is kept deliberately; script.js measures the widest heading and
-     writes --d2-card-w, which only ever widens it, so a longer title than
-     today's can never be cut off. */
-  .d2 .project-link {
-    width: max(310px, var(--d2-card-w, 0px));
-    border: 1px solid transparent;
-    border-radius: var(--card-radius);
-    transition:
-      background   0.25s var(--ease-out),
-      box-shadow   0.25s var(--ease-out),
-      border-color 0.25s var(--ease-out);
-  }
-
-  /* The whole of hover: lift the card. No outline is drawn — the shadow and
-     the fill are enough to raise it, and a 1px edge on top of them only
-     hardens something meant to read as soft. The transparent border stays
-     so the geometry does not shift. The thumbnail swap is script.js, the
-     same as in D1. */
-  .d2 .project-link:hover,
-  .d2 .project-link:focus-visible {
-    background: var(--glass-fill);
-    box-shadow: var(--glass-shadow);
-  }
-
-  /* The blurb takes the client's place outright. */
-  .d2 .project-org { display: none; }
-
-  .d2 .project-desc {
-    display: block;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--ink-muted);
-    transition: color 0.25s var(--ease-out);
-  }
-
-  /* Darkens with the lift — the same grey the client names use, so the
-     hovered card's blurb reads a step closer to the title. */
-  .d2 .project-link:hover .project-desc,
-  .d2 .project-link:focus-visible .project-desc { color: var(--ink-year); }
+.rail-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 
-/* ---------------------------------------------------------------
-   D3 — the mobile card brought up to the desktop, reached with ?d=3.
+/* The column ---------------------------------------------------- */
 
-   Where D2 keeps a list of headings beside one pinned thumbnail, D3 gives
-   every project the card it already has on a phone: its own picture on top,
-   the title and blurb underneath, nothing hidden until hover. Two across,
-   so the width goes into the pictures rather than into one very long row.
-
-   Hover still has something to do — the card lifts and its blurb darkens,
-   the same treatment as D2 — but it no longer reveals anything, because
-   there is nothing left to reveal.
-   --------------------------------------------------------------- */
-
-@media (min-width: 1101px) {
-  .d3 { --d3-gutter: 400px; }
-
-  .d3 .glass,
-  .d3 .preview { display: none; }      /* script.js empties #preview anyway */
-
-  .d3 {
-    --d3-card-pad: 24px;               /* vertical only — see .project-link */
-    --d3-card-frame: 1px;              /* the card's border, and nothing else:
-                                          with no horizontal padding its edge
-                                          is already the content's edge */
-  }
-
-  .d3 .header,
-  .d3 .nav,
-  .d3 .about {
-    padding-left: var(--d3-gutter);
-    padding-right: var(--d3-gutter);
-  }
-
-  /* The text column needs room so the photo beside it is not stretched into
-     a long thin rectangle — but the room comes off the RIGHT, not the left.
-     Taking it off the left moved the photo's edge out of line with the Work
-     tab above it, which is the one edge on this page you can actually see.
-     Ragged-right text has no such edge to break, so the section can end
-     short of the gutter without anything looking wrong.
-     80px is as far as it is worth going: past that the two logo rows, not
-     the paragraphs, decide the photo's height, so the picture stops
-     shrinking and only the right margin keeps moving. */
-  .d3 .about { padding-right: calc(var(--d3-gutter) - 80px); }
-
-  /* Pulled out on both sides by the card's own frame — now just its 1px
-     border — so that the picture and the text under it land on the gutter
-     rather than the card's box doing so. The box hangs that 1px outside the
-     line, which draws nothing: the border is transparent. */
-  .d3 .work {
-    padding-left: calc(var(--d3-gutter) - var(--d3-card-frame));
-    padding-right: calc(var(--d3-gutter) - var(--d3-card-frame));
-  }
-
-  /* One column, since the pinned thumbnail that took the second one has
-     moved into the cards. */
-  .d3 .work {
-    grid-template-columns: minmax(0, 1fr);
-    padding-bottom: 160px;
-  }
-
-  /* One project per row. Two across fitted more on a screen, but halved the
-     picture — and the picture is the work. */
-  .d3 .projects {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    /* 6px, not the 56px you see. The visible space is this gap plus what
-       the two cards contribute themselves: 24px of padding and 1px of
-       (transparent) border at each facing edge. 24+1+6+1+24 = 56 from the
-       bottom of one blurb to the top of the next picture. Change the card
-       padding and this number has to move with it. */
-    gap: 6px;
-  }
-
-  .d3 .project { display: block; }
-
-  .d3 .project-link {
-    display: flex;
-    width: auto;                       /* the grid sizes it, not a measured
-                                          heading as in D2 */
-    gap: 0;                            /* the three parts space themselves —
-                                          picture to title and title to blurb
-                                          are not the same distance */
-    /* Vertical only. Horizontal padding put white either side of the
-       picture — the card is white on a white page, so it read as a margin
-       around the picture rather than as a card. With none, the card's edge
-       IS the picture's edge, and the picture, the heading, the blurb and the
-       Work tab all land on the same line. The vertical half stays: it is
-       what holds the 56px between one card's blurb and the next picture. */
-    padding: var(--d3-card-pad) 0;
-    background: #ffffff;
-    /* Nothing drawn. The thumbnail already carries its own hairline, and a
-       second one around the same picture read as a frame. The border stays
-       at 1px transparent so hover shifts nothing. */
-    border: 1px solid transparent;
-    border-radius: 12px;               /* not the 8px the smaller cards use —
-                                          a corner has to grow with its box */
-  }
-
-  /* Hover does not lift the card. An arrow arrives beside the title
-     instead — the picture is already the loudest thing here, and raising
-     the whole card on top of it said nothing the arrow does not. */
-  .d3 .project-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .d3 .project-arrow {
-    display: block;
-    flex: none;
-    /* Exactly the heading's line box — 22.4px at 16px/1.4 — so the arrow
-       stands as tall as the word it follows and no taller. 1lh says that
-       outright; the em pair above is the same number for browsers without
-       the unit, and only drifts if the line-height stops being 1.4. */
-    width: 1.4em;
-    height: 1.4em;
-    width: 1lh;
-    height: 1lh;
-    opacity: 0;
-    /* It slides in from down-left along its own diagonal, so it reads as
-       arriving rather than appearing. Space is reserved whether or not it
-       is shown, so the title never moves. */
-    transform: translate(-4px, 4px);
-    transition:
-      opacity   0.2s var(--ease-out),
-      transform 0.32s var(--ease-spring);
-  }
-
-  .d3 .project-link:hover .project-arrow,
-  .d3 .project-link:focus-visible .project-arrow {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* The relocated thumbnail. In #preview it is one of five absolutely
-     positioned, cross-fading layers; here it is a block at the top of the
-     card, sized by the panel's own aspect ratio. */
-  .d3 .project-link .preview-panel {
-    position: static;
-    width: 100%;
-    aspect-ratio: var(--panel-ar);
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
-    will-change: auto;
-  }
-
-  .d3 .project-org { display: none; }
-
-  /* 16px, the size the rest of the site runs at — the title inherits it.
-     The title sits further from the picture than the blurb sits from the
-     title, so the two lines of text group together and read as one block. */
-  .d3 .project-title {
-    margin-top: 16px;
-    transition: color 0.25s var(--ease-out);
-  }
-
-  .d3 .project-desc {
-    display: block;
-    margin-top: 8px;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--ink-muted);
-    transition: color 0.25s var(--ease-out);
-  }
-
-  /* Hover steps both lines two rungs UP the grey ladder — #323232 → #595959
-     → #757575 → #8f8f8f → #a7a7a7 — so the words recede as the arrow
-     arrives and the card reads as a thing being pointed at rather than
-     pressed. The heading lands where the blurb rests, and the blurb goes a
-     rung further, so the two keep their distance from each other.
-     The heading's #757575 still clears AA at 4.61:1. The blurb's #a7a7a7
-     does not — 2.41:1 — so it is deliberately hover-only: at rest the blurb
-     sits at #757575, and a keyboard focus-visible card keeps its outline
-     regardless of colour. */
-  .d3 .project-link:hover .project-title,
-  .d3 .project-link:focus-visible .project-title { color: var(--ink-muted); }
-
-  .d3 .project-link:hover .project-desc,
-  .d3 .project-link:focus-visible .project-desc { color: #a7a7a7; }
+main {
+  margin-left: var(--col);
+  max-width: var(--col-max);
+  padding-top: var(--main-top);
 }
 
+.hero[hidden] { display: none; }
 
-/* ---------------------------------------------------------------
-   About, desktop only: the photo runs the full height of the section.
-
-   "Worked with" is a row of its own rather than part of the text column, so
-   the photo has to be told to cross both rows — otherwise it stops at the
-   paragraphs. "span 2" rather than "1 / -1": the rows here are implicit, and
-   -1 counts to the end of the EXPLICIT grid, which is one row, so it changes
-   nothing. The photo ends level with the bottom of the logos.
-
-   Both of the photo's layers — the window and the black card behind it —
-   are absolutely positioned, so the card has no height of its own to argue
-   with and simply becomes whatever those rows are. Its width stays fixed, or
-   the two would chase each other: a narrower photo widens the text column,
-   which shortens the paragraphs, which shortens the photo.
-   --------------------------------------------------------------- */
-
-@media (min-width: 1101px) {
-  .about-intro { row-gap: 32px; }
-
-  .photo {
-    grid-row: 1 / span 2;            /* paragraphs through to the logos */
-    align-self: stretch;
-    width: 240px;                    /* was 308 */
-  }
-
-  .photo-window {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;              /* the row decides the height now */
-  }
-
-  /* Re-aimed for the full-height window. The shot is a wide room and the
-     subject a small part of it on the right, so the image is blown up and
-     offset rather than object-fit'd — cover would barely crop and show the
-     whole room. These values put source x 714–1206, y 775–1505 across the
-     222x329 opening — the padding box, which is what the percentages resolve
-     against and what overflow clips to, the 9px white border being outside
-     both. That frames her head to her knees with the chair either side,
-     rather than the whole figure down to the shoes: at this size the full
-     figure left her too small to read. Re-aim all three numbers whenever the
-     opening changes shape — a slice cut for a taller window shows the wrong
-     part of the room, or runs off the bottom of the file.
-     top is in px because the window's height moves with the content beside
-     it and a percentage would drag the framing with it. The window's own
-     scaleX(-1) mirrors the result, as before. */
-  .photo-window img {
-    width: 295.4%;
-    left: -144.9%;
-    top: -349px;
-  }
-
-  .worked {
-    grid-column: 2;
-    margin-top: 0;                   /* the auto margin had a column to fill;
-                                        this row ends where its content does */
-  }
-}
-
-
-/* Phone. 48px of gutter is a lot of nothing on a 390px screen, so the page
-   pulls in to 24px a side and the cards get the width back. */
-@media (max-width: 768px) {
-  :root { --gutter: 24px; --gutter-work: 24px; }
-}
-
-/* The contact row is only 432px wide side by side (125 blob + 40 gap + the
-   text), so it has no business stacking at the same width as the work grid
-   and the photo — it keeps its row until the gutters genuinely squeeze it. */
-@media (max-width: 600px) {
-  .chit-chat {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-  /* Above the text now rather than beside it, so it is sized to look right
-     rather than to match anything. */
-  .chit-chat-blob { width: 140px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glass,
-  .preview-panel,
-  .arrow,
-  .nav-item {
-    transition-duration: 0.01ms !important;
-  }
-  .preview-panel { filter: none; transform: none; }
-}
-
-
-/* === ported from the current build: Work cards === */
-
-/* The hero frame's 100px gutter is 5.787% of its 1728px width. Held as a vw so
-   the hero keeps the same proportion on a wider screen and gives ground on a
-   narrower one, with a 24px floor so it never reaches the phone's edge. On
-   :root because the white Highlights band shares the same edge. */
-:root { --hero-gutter: clamp(24px, 5.787vw, 100px); }
-
-/* Same eyebrow as HIGHLIGHTS — one rule, two places, so they cannot drift. */
-.highlights-label,
-.cases-eyebrow,
-.comics-eyebrow,
-.connect-eyebrow {
+.headline {
   margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: normal;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  /* 3.5:1 on white — clears the large-text floor, and it is a label rather
-     than reading copy. */
-  color: #8a8a8a;
+  font-family: var(--display);
+  /* The ceiling is set by the longest line it has to hold: "who loves to
+     draw her user's needs" measures 855px at 52px against a 923px column, so
+     52 is the last size that still lands in two lines. */
+  font-size: clamp(26px, 3.4vw, 52px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.headline-break { display: inline; }
+
+/* The sentence already runs to three lines on a phone; forcing a break there
+   would only make it four. */
+@media (max-width: 760px) {
+  .headline-break { display: none; }
+}
+
+/* The rolling half. Fixed width from the sizer, so the words swap inside a
+   box that never changes shape — otherwise each change would re-wrap the
+   whole sentence. */
+.roll {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+  color: var(--accent);
+}
+
+.roll-sizer { visibility: hidden; }
+
+.roll-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  opacity: 0;
+  /* Arrives from below and leaves upward, so the set reads as a reel rather
+     than a cross-fade. */
+  transform: translateY(0.3em);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.roll-word.is-on  { opacity: 1; transform: none; }
+.roll-word.is-out { opacity: 0; transform: translateY(-0.3em); }
+
+/* Nothing rolls if the reader asked for stillness: the first phrase stays
+   put and script.js never starts the timer. */
+@media (prefers-reduced-motion: reduce) {
+  .roll-word { transition: none; }
+}
+
+/* Currently / Previously / Worked with -------------------------- */
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin: 56px 0 0;
+}
+
+.meta--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.meta-item { margin: 0; }
+
+/* Spans both columns, so "Worked with" starts its own line under the
+   two above it rather than sitting third in a row of two. */
+.meta-item--wide { grid-column: 1 / -1; }
+
+.meta dt {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--ink-35);
+}
+
+.meta dd {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-55);
 }
 
 
 /* Work ---------------------------------------------------------- */
 
-/* Shares the hero's gutter so the heading starts on the headline's left edge.
-   The scroller itself is padded instead, not this, so a card can sit under the
-   gutter as it scrolls out rather than being clipped at it. */
-.cases-section {
-  padding: 72px 0 96px;
-  background: #ffffff;
-}
+.panel[hidden] { display: none; }
 
-.cases-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 0 var(--hero-gutter) 40px;
-}
-
-.cases-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 820px;
-}
-
-/* Same eyebrow as HIGHLIGHTS — one rule, two places, so they cannot drift. */
-.highlights-label,
-.cases-eyebrow,
-.comics-eyebrow,
-.connect-eyebrow {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: normal;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  /* 3.5:1 on white — clears the large-text floor, and it is a label rather
-     than reading copy. */
-  color: #8a8a8a;
-}
-
-/* The gap under it is the Highlights grid's own; the Work eyebrow gets its
-   16px from .cases-heading's gap instead. */
-.highlights-label { margin-bottom: 32px; }
-
-.cases-title {
-  margin: 0;
-  font-size: 34px;
-  font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -0.02em;
-  color: #000000;
-}
-
-/* text-wrap: balance would split it too, but not reliably in the same place
-   and not at all in older Safari — hence the explicit <br>. */
-.cases-title-break { display: inline; }
-
-.cases-controls {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.cases-count {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--content-tertiary);
-  /* Tabular figures, so the counter does not jolt sideways when 1 becomes 4. */
-  font-variant-numeric: tabular-nums;
-}
-
-.cases-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid var(--border-primary);
-  border-radius: 50px;
-  background: none;
-  color: #000000;
-  cursor: pointer;
-  transition: border-color 0.2s var(--ease-out), color 0.2s var(--ease-out),
-              opacity 0.2s var(--ease-out);
-}
-
-.cases-arrow:hover { border-color: #000000; }
-
-/* Disabled rather than hidden at the ends: the pair keeps its width, so the
-   counter beside it does not shift when the row reaches either end. */
-.cases-arrow[disabled] {
-  opacity: 0.3;
-  cursor: default;
-}
-
-/* The row. Snap is proximity, not mandatory: mandatory fights a trackpad
-   flick across several cards and drags you back to the nearest one. */
-.cases {
-  display: flex;
-  gap: 24px;
-  margin: 0;
-  /* The vertical padding is not decoration — it stops the cards' top and
-     bottom borders being shaved off. overflow-x: auto forces overflow-y to
-     compute as auto too, so this box clips vertically at a whole pixel; the
-     cards measure 708.49px tall and sat flush against that edge, which ate
-     the 1px bottom rule. The padding gives the clip somewhere to land. */
-  padding: 2px var(--hero-gutter) 6px;
-  list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scroll-padding-left: var(--hero-gutter);
-  /* Scrollbar hidden, scrolling kept. The arrows above are the affordance now,
-     so a mouse-only visitor still has a way through the row. The two lines do
-     different browsers: the property is Firefox and newer Chrome, the
-     pseudo-element is WebKit and older Chrome. */
-  scrollbar-width: none;
-}
-
-.cases::-webkit-scrollbar { display: none; }
-
-.case {
-  flex: 0 0 min(620px, 78vw);
-  scroll-snap-align: start;
-}
-
-.case-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 24px;
-  /* Darker than --border-primary (#e8e8e8), which the chips and the arrows
-     still use: the card is the outer edge and needs to hold against the white
-     band, while the parts inside it should stay quieter than the card. */
-  border: 1px solid #aeaeae;
-  border-radius: 0;
-  background: #ffffff;
-}
-
-/* Fixed height, not the logo's: the last card has no logo, and without a
-   reserved slot its picture would start 32px higher than the others. */
-.case-brand {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 32px;
-  margin-bottom: 20px;
-}
-
-/* margin-left: auto, not only the row's space-between: the last card has no
-   logo, so without this its chip would sit on the left. */
-.case-status {
-  margin-left: auto;
-  padding: 6px 14px;
-  border-radius: 50px;
-  background: #eef6e0;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #3f6212;              /* 6.2:1 on that green — passes at any size */
-}
-
-/* A second status, for work handed over rather than shipped. A modifier, so
-   the shape and type stay in one place and only the two colours change. */
-.case-status--handoff {
-  background: #fcf1e0;
-  color: #7c4310;              /* 7.0:1 on that cream */
-}
-
-.case-logo {
-  display: block;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-}
-
-/* The exports are 1200x900, so cover has nothing to crop — it is here so a
-   picture at some other ratio is filled to the frame rather than squashed. */
-.case-media {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  margin-bottom: 24px;
-  /* No border. It was there to make an empty white frame visible on a white
-     card; with a real picture in it the outline only boxed the artwork in. */
-  border-radius: 8px;
-  /* Shows through while the picture loads, and stands in if one ever fails. */
-  background: #ffffff;
-}
-
-.case-title {
-  margin: 0 0 8px;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  color: #000000;
-}
-
-.case-deck {
-  margin: 0 0 20px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: var(--content-secondary);
-}
-
-.case-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  /* auto pushes the chips and the link to the bottom, so they line up across
-     cards whose decks run to different numbers of lines. */
-  margin: auto 0 20px;
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
+  margin: 72px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.case-chips li {
-  padding: 6px 14px;
-  border: 1px solid var(--border-primary);
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--content-secondary);
-}
-
-.case-more {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 4px;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: #0024c8;              /* the hero blue; --hero-bg is scoped to .hero */
+.project-link {
+  display: block;
+  color: inherit;
   text-decoration: none;
 }
 
-.case-more:hover { text-decoration: underline; }
-
-/* Not a link, so it gets none of a link's affordances — no underline on
-   hover, no pointer cursor, nothing to click at. */
-.case-more--soon { cursor: default; }
-.case-more--soon:hover { text-decoration: none; }
-
-.case-more-arrow {
+.project-shot {
   display: block;
-  transition: transform 0.2s var(--ease-out);
+  overflow: hidden;
+  background: #ffffff;
+  /* The pictures are 4:3; the frame crops to a wider sliver so the row of
+     them reads as a band rather than five separate boxes. */
+  aspect-ratio: 16 / 10;
 }
 
-.case-more:hover .case-more-arrow { transform: translate(2px, -2px); }
-
-
-
-
-@media (max-width: 1100px) {
-  .cases-head { align-items: flex-start; }
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease), filter 0.3s var(--ease);
+  /* Dialled back at rest so the page is calm; full colour on hover. */
+  filter: saturate(0.82);
 }
 
-@media (max-width: 700px) {
-  .cases-section { padding: 48px 0 64px; }
-  .cases-title { font-size: 26px; }
-  .cases-title-break { display: none; }
-  .case { flex-basis: 84vw; }
-  .case-card { padding: 20px; }
-  .case-title { font-size: 20px; }
+.project-link:hover .project-shot img,
+.project-link:focus-visible .project-shot img {
+  transform: scale(1.03);
+  filter: saturate(1);
+}
+
+.project-link--soon .project-shot img { filter: saturate(0.6) opacity(0.75); }
+.project-link--soon:hover .project-shot img { transform: none; }
+
+.project-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.project-name { color: var(--ink); }
+.project-sep,
+.project-note { color: var(--ink-35); }
+
+.project-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
 }
 
 
-/* === the Work cards, stacked === */
+/* Visuals ------------------------------------------------------- */
 
-/* The page already has a column: --d3-gutter puts it at 400px, which is
-   where the avatar, the tabs and the old project cards all sat. The cards
-   take the whole of it, so they land 640px wide at 1440 — the same measure
-   the old pictures had. */
-.cases-section { padding: var(--panel-top) var(--d3-gutter, 48px) 160px; }
+/* Columns rather than a grid: the pictures are different heights and
+   multicol packs them without anyone measuring anything. */
+.gallery {
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
+  column-count: 3;
+  column-gap: 24px;
+}
 
-/* A column, not a row. Everything that made the row scroll sideways comes
-   off, and the page itself does the scrolling. */
-.cases {
+.gallery li {
+  margin: 0 0 24px;
+  break-inside: avoid;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* About -------------------------------------------------------- */
+
+/* Prose on the left, the photo on the right. align-items: start keeps the
+   picture at the top rather than stretching it down the whole column. */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 64px;
+}
+
+.about-col { max-width: 58ch; }
+
+/* The source is 3:4 already, so the ratio here only guards against a later
+   photo of some other shape stretching the column. */
+.about-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.about-col p {
+  margin: 0 0 22px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-55);
+}
+
+/* :first-of-type, not :first-child — the links list sits above the prose
+   now, so the lead paragraph is no longer the column's first child and the
+   old selector quietly stopped matching. */
+.about-col p:first-of-type { color: var(--ink); }
+
+/* Name, what I did under it, mark on the right. The middle column is the
+   flexible one, so a long company name wraps rather than pushing the logo
+   out of the column. */
+.history {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+}
+
+.history-what {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 4px;
+}
+
+.history-where {
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.history-role {
+  font-size: 17px;
+  color: var(--ink-35);
+}
+
+.history-row--now .history-where { color: var(--accent); }
+
+.history-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;          /* the squircle the reference uses */
+  object-fit: cover;
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0 0 48px;
   padding: 0;
-  overflow: visible;
-  scroll-snap-type: none;
+  list-style: none;
 }
 
-.case {
-  flex: none;
-  width: 100%;
-  scroll-snap-align: none;
+.contacts a {
+  display: inline-block;
+  position: relative;
 }
 
-@media (max-width: 1100px) {
-  .cases-section { padding: var(--panel-top) var(--gutter) 96px; }
-  .cases { gap: 28px; }
-  .case  { flex-basis: auto; }
-  .case-card { padding: 20px; }
-  .case-title { font-size: 20px; }
+/* The arrow is always in the box, just invisible — so nothing reflows and
+   the underline does not jump a few pixels when the pointer arrives. */
+/* Absolute, so it adds nothing to the anchor's own box — in the flow its
+   width and margin were being underlined along with the word, which is why
+   the rule ran past the last letter. */
+.contacts a::after {
+  content: "\2197";
+  position: absolute;
+  left: 100%;
+  bottom: 0;
+  margin-left: 6px;
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-/* Nothing at rest; a grey edge on hover. The border is always THERE, just
-   transparent — colouring an existing border cannot move anything, whereas
-   adding one on hover would nudge 640px of card by a pixel. */
-.case-card {
-  border: 1px solid transparent;
-  border-radius: 8px;
+.contacts a:hover::after,
+.contacts a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.contacts a {
+  font-size: 15px;
+  color: var(--ink-35);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.contacts a:hover,
+.contacts a:focus-visible { color: var(--accent); }
+
+
+/* Visuals filters ----------------------------------------------- */
+
+/* No top margin: every panel has to start on main's padding so the rail
+   lines up with the first thing on all three. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.filter {
+  padding: 6px 12px;
+  border: 0;
   background: none;
-  transition: border-color 0.2s var(--ease-out);
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-55);
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
-.case-card:hover { border-color: #d4d4d4; }
+.filter:hover:not([disabled]) { color: var(--ink); }
 
-/* The card is not itself a link, so a keyboard reader lands on "Learn more"
-   inside it. Light the card up for them too, or the focused row is the only
-   one with no sign of where it is. */
-.case-card:focus-within { border-color: #d4d4d4; }
+.filter.is-on {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Not wired up yet. Dimmed rather than hidden, so the set reads as a whole
+   and nothing moves when they start working. */
+.filter[disabled] {
+  color: var(--ink-35);
+  cursor: default;
+}
+
+.filter:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.gallery { margin-top: 32px; }
+
+
+/* Narrow -------------------------------------------------------- */
+
+/* The rail cannot stay in the margin once the margin is gone: below 900 it
+   comes back into the flow as a row above the headline. */
+@media (max-width: 900px) {
+  body { padding-bottom: 96px; }
+
+  .rail {
+    position: static;
+    flex-direction: row;
+    gap: 24px;
+    margin: 40px 0 0;
+  }
+
+  .rail-item[aria-selected="true"]::before {
+    top: auto;
+    bottom: -8px;
+    left: 0;
+    margin: 0;
+    width: 100%;
+    height: 2px;
+  }
+
+  main {
+    margin-left: 0;
+    max-width: none;
+    padding-top: 56px;
+  }
+
+  .projects { gap: 40px 24px; margin-top: 48px; }
+  .gallery  { column-count: 2; margin-top: 48px; }
+
+}
+
+@media (max-width: 620px) {
+  .history li { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; font-size: 16px; }
+  .quicklinks { gap: 14px; }
+
+  .meta { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .gallery { column-count: 1; }
+}
+
+/* The second line sits under the first with a little air, so "Worked with
+   clients…" reads as part of the same answer rather than a new field. */
+.meta dd + dd { margin-top: 6px; }

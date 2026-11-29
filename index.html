@@ -3,259 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mridul Goyal — Product designer @ Yulu</title>
-<meta name="description" content="Mridul Goyal, product designer at Yulu. Selected work.">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f%5B%5D=satoshi@400,500,700&display=swap">
-<!-- ?v= is a cache buster. Hosts serve styles.css and script.js with a cache
-     lifetime, so a returning visitor can get new HTML with an old stylesheet
-     and see a broken page. Changing the query makes it a new URL and forces a
-     refetch. BUMP BOTH NUMBERS whenever you edit styles.css or script.js. -->
-<link rel="stylesheet" href="styles.css?v=158">
-</head>
-<!-- The card design is the site, so its class is set here rather than by
-     script.js: added after load it would show a frame of another design
-     first. ?d=1 and ?d=2 swap it out again — the rare paths, which can
-     afford the flash. -->
-<body class="d3">
+<title>Mridul Goyal — Product designer</title>
+<meta name="description" content="Mridul Goyal, product designer. Selected work from Yulu, PocketFM and Red Baton.">
 
-<header class="header">
-  <span class="avatar">
-    <img src="assets/avatar_new.png" alt="Mridul Goyal" width="70" height="70">
-  </span>
-  <div class="identity">
-    <h1 class="name">Mridul Goyal</h1>
-    <p class="role">Product designer @ <a class="role-link" href="https://www.yulu.bike" target="_blank" rel="noopener noreferrer">Yulu</a></p>
-  </div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=159">
+</head>
+<body>
+
+<!-- The custom pointer. Built here rather than in script.js so it is painted
+     with the first frame; created later it would pop in after the page. -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor-mark"></span>
+  <span class="cursor-label" id="cursor-label"></span>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <a class="wordmark" href="./">Mridul Goyal</a>
+
+  <!-- Level with the wordmark, on the other edge. Words rather than icons,
+       so no aria-label and no cursor label: the link says what it is. -->
+  <ul class="quicklinks">
+    <li><a href="mailto:mridulgoyal1699@gmail.com">Mail</a></li>
+    <li><a href="https://drive.google.com/file/d/1CcWhSsP36dGcBqtkCYBRir35ng5uBX4z/view?usp=sharing"
+           target="_blank" rel="noopener noreferrer">Resume</a></li>
+  </ul>
 </header>
 
-<nav class="nav" role="tablist" aria-label="Sections">
-  <button class="nav-item" type="button" role="tab"
-          id="tab-work" aria-controls="panel-work" aria-selected="true">Work</button>
-  <button class="nav-item" type="button" role="tab"
-          id="tab-visuals" aria-controls="panel-visuals" aria-selected="false">Visuals</button>
-  <button class="nav-item" type="button" role="tab"
-          id="tab-about" aria-controls="panel-about" aria-selected="false">About</button>
+<!-- The rail is the whole site navigation. It is a real tablist, so the
+     arrow keys work and a screen reader is told which panel it controls. -->
+<nav class="rail" id="rail" role="tablist" aria-label="Sections">
+  <button class="rail-item" type="button" role="tab" id="tab-work"
+          aria-controls="panel-work" aria-selected="true">Work</button>
+  <button class="rail-item" type="button" role="tab" id="tab-visuals"
+          aria-controls="panel-visuals" aria-selected="false">Visuals</button>
+  <button class="rail-item" type="button" role="tab" id="tab-about"
+          aria-controls="panel-about" aria-selected="false">About</button>
 </nav>
 
-<main>
-<section class="cases-section panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+<main id="main">
 
- <!-- The chips are the same three on every card for now, and every picture is
-       an empty frame: both are placeholders waiting on real content. -->
-  <ul class="cases" id="cases">
+  <!-- The hero belongs to Work, not to the page: Visuals and About open on
+       their own content rather than scrolling past this every time. -->
+  <div class="hero" id="hero">
+  <!-- Two parts of one continuous sentence: the first half never moves, the
+       second rolls through what gets drawn. aria-label carries the whole list
+       so a screen reader hears one sentence rather than four stacked
+       fragments; the roll itself is hidden from it. -->
+  <h1 class="headline"
+      aria-label="Mridul is a product designer who loves to draw her comics, her ideas, designs, her user’s needs.">
+    <!-- The break is explicit so "who loves to draw" starts the second line
+           whatever the width. The space before "who" stays in the markup: it
+           collapses at a line start, and it is what keeps the two words apart
+           on a phone, where the break is switched off. -->
+      <span class="headline-still">Mridul is a product designer<br class="headline-break"> who loves to draw</span>
+    <span class="roll" aria-hidden="true">
+      <!-- Invisible, and the longest of the four: it is what gives the roll
+           its width, so the line never reflows as the words change. -->
+      <span class="roll-sizer">her user’s needs</span>
+      <span class="roll-word is-on">her comics</span>
+      <span class="roll-word">her ideas</span>
+      <span class="roll-word">designs</span>
+      <span class="roll-word">her user’s needs</span>
+    </span>
+  </h1>
 
-    <li class="case">
-      <article class="case-card">
-        <div class="case-brand">
-          <img class="case-logo" src="assets/logos/yulu.png" alt="Yulu" width="32" height="32">
-          <span class="case-status case-status--handoff">Strategy Handed-Off</span>
-        </div>
-        <img class="case-media" src="assets/case/cs-bike-repair.jpg" alt="The Yulu mechanic app mid-repair: bike status, battery and quick controls on one screen." width="1200" height="900" loading="lazy" decoding="async">
-        <h3 class="case-title">Bike repair UX</h3>
-        <p class="case-deck">Redesigned how mechanics diagnose, repair, and close jobs.</p>
-        <ul class="case-chips">
-          <li>User Research</li>
-          <li>Behavioural Design</li>
-          <li>Service Design</li>
-        </ul>
-        <a class="case-more"
+    <dl class="meta">
+      <div class="meta-item">
+        <dt>Currently</dt>
+        <dd>Looking for product designer roles</dd>
+      </div>
+      <div class="meta-item">
+        <dt>Previously at</dt>
+        <dd>Yulu, PocketFM, Red Baton</dd>
+        <dd>Worked with clients like HUL, Jar and Geoserve</dd>
+      </div>
+    </dl>
+  </div>
+
+
+  <!-- Work ------------------------------------------------------- -->
+  <section class="panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+    <ul class="projects">
+
+      <li class="project">
+        <a class="project-link" data-cursor="View project"
            href="https://www.figma.com/proto/zNdcFRYwnBDLMeLiKx6vca/Yulu-ecosystem?node-id=1154-3566&amp;viewport=330%2C37%2C0.03&amp;t=7N18gCaeWUfBvqtj-1&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;starting-point-node-id=1154%3A3566&amp;page-id=1043%3A1402"
-           target="_blank" rel="noopener noreferrer">Learn more<svg class="case-more-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M16.145 7.80375L6.8123 17.127C6.6738 17.2653 6.4998 17.3329 6.2903 17.3298C6.08063 17.3266 5.90655 17.2558 5.76805 17.1173C5.62971 16.9788 5.56055 16.8063 5.56055 16.6C5.56055 16.3937 5.62971 16.2213 5.76805 16.0828L15.0913 6.75H6.89505C6.68255 6.75 6.50438 6.67808 6.36055 6.53425C6.21688 6.39042 6.14505 6.21225 6.14505 5.99975C6.14505 5.78708 6.21688 5.609 6.36055 5.4655C6.50438 5.32183 6.68255 5.25 6.89505 5.25H16.741C16.9972 5.25 17.2119 5.33658 17.385 5.50975C17.5584 5.68308 17.645 5.89775 17.645 6.15375V16C17.645 16.2125 17.5731 16.3906 17.4293 16.5343C17.2855 16.6781 17.1073 16.75 16.8948 16.75C16.6821 16.75 16.504 16.6781 16.3603 16.5343C16.2168 16.3906 16.145 16.2125 16.145 16V7.80375Z" fill="currentColor"/></svg></a>
-      </article>
-    </li>
+           target="_blank" rel="noopener noreferrer">
+          <span class="project-shot">
+            <img src="assets/case/cs-bike-repair.jpg" alt="" width="1200" height="900" decoding="async">
+          </span>
+          <span class="project-line">
+            <span class="project-name">Bike repair UX</span>
+            <span class="project-sep">/</span>
+            <span class="project-note">Yulu &middot; Strategy handed off</span>
+          </span>
+        </a>
+      </li>
 
-    <li class="case">
-      <article class="case-card">
-        <div class="case-brand">
-          <img class="case-logo" src="assets/logos/yulu.png" alt="Yulu" width="32" height="32">
-          <span class="case-status case-status--handoff">Strategy Handed-Off</span>
+      <li class="project">
+        <!-- No URL yet, so no link: a <div> that cannot be clicked, and the
+             pointer is told to say so rather than offering "View project". -->
+        <div class="project-link project-link--soon" data-cursor="Coming soon">
+          <span class="project-shot">
+            <img src="assets/case/cs-battery-visibility.png" alt="" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="project-line">
+            <span class="project-name">Activating battery visibility</span>
+            <span class="project-sep">/</span>
+            <span class="project-note">Yulu &middot; Strategy handed off</span>
+          </span>
         </div>
-        <img class="case-media" src="assets/case/cs-battery-visibility.png" alt="The Yulu inventory dashboard, listing batteries by idle time, charge and rack location." width="1200" height="900" loading="lazy" decoding="async">
-        <h3 class="case-title">Activating battery visibility at Yulu warehouse</h3>
-        <p class="case-deck">To reduce idle battery count.</p>
-        <ul class="case-chips">
-          <li>Ecosystem Mapping</li>
-          <li>Visual Ergonomics</li>
-          <li>Stakeholder Management</li>
-        </ul>
-        <!-- A span, not a link: there is nothing to open yet. It sits in the
-             "Learn more" slot and carries the same blue so the row of cards
-             still reads as one set. -->
-        <span class="case-more case-more--soon">Coming soon</span>
-      </article>
-    </li>
+      </li>
 
-    <li class="case">
-      <article class="case-card">
-        <div class="case-brand">
-          <img class="case-logo" src="assets/logos/pocketfm.png" alt="PocketFM" width="32" height="32">
-          <span class="case-status">Shipped</span>
-        </div>
-        <img class="case-media" src="assets/case/cs-pocketfm-visual-language.jpg" alt="Three PocketFM promotional banners from the shared illustration library." width="1200" height="900" loading="lazy" decoding="async">
-        <h3 class="case-title">PocketFM’s Visual Language</h3>
-        <p class="case-deck">Created a flexible library of banners and illustrations.</p>
-        <ul class="case-chips">
-          <li>User Research</li>
-          <li>Behavioural Design</li>
-          <li>Service Design</li>
-        </ul>
-        <a class="case-more"
+      <li class="project">
+        <a class="project-link" data-cursor="View project"
            href="https://www.figma.com/proto/UttHmcdY83I27c5WE4SN68/Mridul-s-work?node-id=543-1204&amp;viewport=812%2C1445%2C0.23&amp;t=e7C0hkajGyW9Gbzw-1&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;starting-point-node-id=623%3A1176&amp;page-id=0%3A1"
-           target="_blank" rel="noopener noreferrer">Learn more<svg class="case-more-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M16.145 7.80375L6.8123 17.127C6.6738 17.2653 6.4998 17.3329 6.2903 17.3298C6.08063 17.3266 5.90655 17.2558 5.76805 17.1173C5.62971 16.9788 5.56055 16.8063 5.56055 16.6C5.56055 16.3937 5.62971 16.2213 5.76805 16.0828L15.0913 6.75H6.89505C6.68255 6.75 6.50438 6.67808 6.36055 6.53425C6.21688 6.39042 6.14505 6.21225 6.14505 5.99975C6.14505 5.78708 6.21688 5.609 6.36055 5.4655C6.50438 5.32183 6.68255 5.25 6.89505 5.25H16.741C16.9972 5.25 17.2119 5.33658 17.385 5.50975C17.5584 5.68308 17.645 5.89775 17.645 6.15375V16C17.645 16.2125 17.5731 16.3906 17.4293 16.5343C17.2855 16.6781 17.1073 16.75 16.8948 16.75C16.6821 16.75 16.504 16.6781 16.3603 16.5343C16.2168 16.3906 16.145 16.2125 16.145 16V7.80375Z" fill="currentColor"/></svg></a>
-      </article>
-    </li>
-    <li class="case">
-      <article class="case-card">
-        <div class="case-brand">
-          <img class="case-logo" src="assets/logos/pocketfm.png" alt="PocketFM" width="32" height="32">
-          <span class="case-status">Shipped</span>
-        </div>
-        <img class="case-media" src="assets/case/cs-streaks.jpg" alt="A PocketFM writer’s streak card showing daily earnings and the days still to run." width="1200" height="900" loading="lazy" decoding="async">
-        <h3 class="case-title">Streaks widget</h3>
-        <p class="case-deck">Improved the hierarchy to encourage a daily writing habit.</p>
-        <ul class="case-chips">
-          <li>User Research</li>
-          <li>Behavioural Design</li>
-          <li>Service Design</li>
-        </ul>
-        <a class="case-more"
+           target="_blank" rel="noopener noreferrer">
+          <span class="project-shot">
+            <img src="assets/case/cs-pocketfm-visual-language.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="project-line">
+            <span class="project-name">PocketFM&rsquo;s Visual Language</span>
+            <span class="project-sep">/</span>
+            <span class="project-note">PocketFM &middot; Shipped</span>
+          </span>
+        </a>
+      </li>
+
+      <li class="project">
+        <a class="project-link" data-cursor="View project"
            href="https://www.figma.com/proto/UttHmcdY83I27c5WE4SN68/Mridul-s-work?node-id=568-2862&amp;viewport=812%2C1445%2C0.23&amp;t=e7C0hkajGyW9Gbzw-1&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;starting-point-node-id=568%3A2862&amp;page-id=0%3A1"
-           target="_blank" rel="noopener noreferrer">Learn more<svg class="case-more-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M16.145 7.80375L6.8123 17.127C6.6738 17.2653 6.4998 17.3329 6.2903 17.3298C6.08063 17.3266 5.90655 17.2558 5.76805 17.1173C5.62971 16.9788 5.56055 16.8063 5.56055 16.6C5.56055 16.3937 5.62971 16.2213 5.76805 16.0828L15.0913 6.75H6.89505C6.68255 6.75 6.50438 6.67808 6.36055 6.53425C6.21688 6.39042 6.14505 6.21225 6.14505 5.99975C6.14505 5.78708 6.21688 5.609 6.36055 5.4655C6.50438 5.32183 6.68255 5.25 6.89505 5.25H16.741C16.9972 5.25 17.2119 5.33658 17.385 5.50975C17.5584 5.68308 17.645 5.89775 17.645 6.15375V16C17.645 16.2125 17.5731 16.3906 17.4293 16.5343C17.2855 16.6781 17.1073 16.75 16.8948 16.75C16.6821 16.75 16.504 16.6781 16.3603 16.5343C16.2168 16.3906 16.145 16.2125 16.145 16V7.80375Z" fill="currentColor"/></svg></a>
-      </article>
-    </li>
+           target="_blank" rel="noopener noreferrer">
+          <span class="project-shot">
+            <img src="assets/case/cs-streaks.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="project-line">
+            <span class="project-name">Streaks widget</span>
+            <span class="project-sep">/</span>
+            <span class="project-note">PocketFM &middot; Shipped</span>
+          </span>
+        </a>
+      </li>
 
-
-    <li class="case">
-      <article class="case-card">
-        <!-- Experimental work: no client logo and no status. The row is kept
-             rather than dropped so this card's picture starts on the same line
-             as the rest — .case-brand holds its 32px whether it is empty or
-             not, which is the whole point of the fixed height. -->
-        <div class="case-brand"></div>
-        <img class="case-media" src="assets/case/cs-blinkit-recycling.jpg" alt="Three Blinkit screens: returnable items, the recycling rewards card and its progress tracker." width="1200" height="900" loading="lazy" decoding="async">
-        <h3 class="case-title">Plastic Recycling on Blinkit</h3>
-        <p class="case-deck">Created the brand and designed the end-to-end recycling experience.</p>
-        <ul class="case-chips">
-          <li>Branding</li>
-          <li>Illustrations</li>
-          <li>New Feature</li>
-        </ul>
-        <a class="case-more"
+      <li class="project">
+        <a class="project-link" data-cursor="View project"
            href="https://medium.com/@mridul.goyal/introducing-a-plastic-recycling-initiative-on-blinkit-665776c1dacb"
-           target="_blank" rel="noopener noreferrer">Learn more<svg class="case-more-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M16.145 7.80375L6.8123 17.127C6.6738 17.2653 6.4998 17.3329 6.2903 17.3298C6.08063 17.3266 5.90655 17.2558 5.76805 17.1173C5.62971 16.9788 5.56055 16.8063 5.56055 16.6C5.56055 16.3937 5.62971 16.2213 5.76805 16.0828L15.0913 6.75H6.89505C6.68255 6.75 6.50438 6.67808 6.36055 6.53425C6.21688 6.39042 6.14505 6.21225 6.14505 5.99975C6.14505 5.78708 6.21688 5.609 6.36055 5.4655C6.50438 5.32183 6.68255 5.25 6.89505 5.25H16.741C16.9972 5.25 17.2119 5.33658 17.385 5.50975C17.5584 5.68308 17.645 5.89775 17.645 6.15375V16C17.645 16.2125 17.5731 16.3906 17.4293 16.5343C17.2855 16.6781 17.1073 16.75 16.8948 16.75C16.6821 16.75 16.504 16.6781 16.3603 16.5343C16.2168 16.3906 16.145 16.2125 16.145 16V7.80375Z" fill="currentColor"/></svg></a>
-      </article>
-    </li>
+           target="_blank" rel="noopener noreferrer">
+          <span class="project-shot">
+            <img src="assets/case/cs-blinkit-recycling.jpg" alt="" width="1200" height="900" loading="lazy" decoding="async">
+          </span>
+          <span class="project-line">
+            <span class="project-name">Plastic Recycling on Blinkit</span>
+            <span class="project-sep">/</span>
+            <span class="project-note">Experimental &middot; Branding, illustration</span>
+          </span>
+        </a>
+      </li>
 
-  </ul>
-</section>
+    </ul>
+  </section>
 
-<section class="panel visuals" id="panel-visuals" role="tabpanel" aria-labelledby="tab-visuals" hidden>
-  <!-- No fixed columns: is-wide makes a piece two columns across and the rest
-       flow around it, so the grid reads as a mosaic rather than three stacks.
-       Add or remove is-wide to change the rhythm. -->
-  <div class="visuals-grid">
-    <img class="is-wide" src="assets/visuals/v04.jpg" alt="Street Fighter fan art: Chun-Li mid kick against streaks of blue chi, lettered “Here comes a new challenger! Ranked Match”" width="900" height="506" decoding="async">
-    <img src="assets/visuals/v01.jpg" alt="Sticker sheet of a baby No-Face from Spirited Away: playing with building blocks, holding a red balloon, floating over water, cradling a potted plant, sprawled on its front, and melting beside a dropped ice cream" width="900" height="685" decoding="async">
-    <img src="assets/visuals/v02.jpg" alt="The bathhouse from Spirited Away in colour — a red multi-storey building under green tiled roofs, with Chihiro standing small on the bridge in front of it" width="665" height="900" decoding="async">
-    <img class="is-wide" src="assets/visuals/v09.jpg" alt="Four-panel comic. A friend greets a woman with “When is the good newzzz”, touches her stomach and asks “When were you going to tell me?” “No its just my belly fat,” she answers; the friend thinks “Ohh shizz” and leaves with “OK byee”" width="900" height="900" decoding="async">
-    <img src="assets/visuals/v03.jpg" alt="Sticker sheet of folk-art motifs: a basket of vegetables, rain clouds, a smiling sun, a mountain path in bloom, two cups of chai with samosas, a butterfly, a thatched hut, lemons, a bird, and flowers" width="675" height="900" decoding="async">
-    <img src="assets/visuals/v12.jpg" alt="Sticker sheet of No-Face from Spirited Away: warming itself at a brazier, sulking over an empty bowl, gardening behind a stone wall, eating with chopsticks, swallowing a frog, and sitting down to a slice of cake" width="900" height="685" decoding="async">
-    <img src="assets/visuals/v13.jpg" alt="The Hindi word भोजन (bhojan, meaning food) brush-lettered in white over a blue ground of Devanagari letters, above a plate of rice, dal and a green vegetable" width="721" height="900" decoding="async">
-    <img src="assets/visuals/v05.jpg" alt="An old man in a green leaf-patterned robe and a snow-capped pointed hat, smiling at a small yellow bird perched on his finger, with pines and falling snow behind him" width="675" height="900" decoding="async">
-    <img class="is-wide" src="assets/visuals/v07.jpg" alt="Single-panel comic. A squirrel stands under a bare, snow-dusted tree and announces “I found a uni-corn”, pointing at the one acorn left on a branch" width="900" height="900" decoding="async">
-    <img src="assets/visuals/v06.jpg" alt="Painting of yellow Icelandic poppies with feathery green leaves against a violet-blue background" width="736" height="900" decoding="async">
-    <img src="assets/visuals/v15.jpg" alt="Single-panel comic. Two bees approach a row of smiling flowers by a Lodhi Gardens signpost. One says “Stick to the plan: small talk, get what we want, exit forever”; the other asks “Do we call back?” — “No, never”" width="900" height="900" decoding="async">
-    <img src="assets/visuals/v08.jpg" alt="Single-panel comic. Two caterpillars sit on a branch. One asks “When’s puberty gonna hit us?”; the other, watching a butterfly pass, says “I can’t wait to get old”" width="900" height="900" decoding="async">
-    <img src="assets/visuals/v14.jpg" alt="Single-panel comic titled “Animal Office”. A rabbit, a butterfly, a frog, a pangolin, a bear and an anteater go about an open-plan office; the one human among them thinks “Am I dreaming?”" width="900" height="900" decoding="async">
-    <img class="is-wide" src="assets/visuals/v10.jpg" alt="Four-panel comic. A birdwatcher kneels with a spotting scope; through his binoculars, two birds look back. “What are you looking at?” asks one. “This guy’s been gawking at us for 8 mins” — “Creep alert”" width="900" height="900" decoding="async">
-    <img class="is-wide" src="assets/visuals/v11.jpg" alt="Indian truck art painted as a lorry’s tailgate: “Namaste Dribbble” in marigold-framed lettering above two women, swans and a lotus, with “Thank you for having me” and “Hit me up” below" width="871" height="900" decoding="async">
-  </div>
-</section>
-
-<section class="panel about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
-
-  <div class="about-intro">
-    <!-- White card on a solid black offset, straight from the frame. The photo
-         is oversized inside its window to hold the crop; see styles.css. -->
-    <div class="photo">
-      <span class="photo-window">
-        <img src="assets/hello-photo.jpg" alt="Mridul Goyal">
-      </span>
+  <!-- Visuals ---------------------------------------------------- -->
+  <section class="panel" id="panel-visuals" role="tabpanel" aria-labelledby="tab-visuals" hidden>
+    <!-- Filters. Only "All" does anything for now — the rest are marked
+         disabled so they are not announced as working controls. -->
+    <div class="filters" role="group" aria-label="Filter visuals">
+      <button class="filter is-on" type="button" data-cursor="Show all">All</button>
+      <button class="filter" type="button" disabled>Comic</button>
+      <button class="filter" type="button" disabled>Illustrations</button>
+      <button class="filter" type="button" disabled>UI interactions</button>
     </div>
 
-    <div class="bio">
-      <p>To me, design is about bringing creativity and clarity together. My favourite part of designing is testing it in front of users — seeing what they understand and what they don't. It is both thrilling and humbling to have my intuitions challenged and see a design fail.</p>
-      <p>I take the work seriously, and believe that good ideas come from ruthlessly dissing the bad ones first.</p>
-    </div>
+    <ul class="gallery">
+      <li><img src="assets/visuals/v01.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v02.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v03.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v04.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v05.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v06.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v07.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v08.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v09.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v10.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v11.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v12.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v13.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v14.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li><img src="assets/visuals/v15.jpg" alt="" loading="lazy" decoding="async"></li>
+    </ul>
+  </section>
 
-    <div class="worked">
-      <p class="worked-label">Worked with:</p>
-      <ul class="worked-list">
-        <li class="worked-item">
-          <img class="worked-logo" src="assets/logos/yulu.png" alt="" width="24" height="24">Yulu
-        </li>
-        <li class="worked-item">
-          <img class="worked-logo" src="assets/logos/pocketfm.png" alt="" width="24" height="24">Pocket FM
-        </li>
-        <li class="worked-item">
-          <img class="worked-logo" src="assets/logos/redbaton.png" alt="" width="24" height="24">Red Baton
-        </li>
-        <li class="worked-item">
-          <img class="worked-logo" src="assets/logos/clearisk.png" alt="" width="24" height="24">Clearisk
-        </li>
-        <li class="worked-item">
-          <img class="worked-logo" src="assets/logos/geoserve.png" alt="" width="24" height="24">Geoserve
-        </li>
-        <li class="worked-item">
-          <img class="worked-logo" src="assets/logos/hul.png" alt="" width="24" height="24">HUL
-        </li>
+  <!-- About ------------------------------------------------------ -->
+  <section class="panel about" id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+    <div class="about-col">
+      <!-- Above the intro, as short labels rather than the address itself. -->
+      <ul class="contacts">
+        <li><a href="mailto:mridulgoyal1699@gmail.com">Email</a></li>
+        <li><a href="https://drive.google.com/file/d/1CcWhSsP36dGcBqtkCYBRir35ng5uBX4z/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        <li><a href="https://www.linkedin.com/in/mridulgoyal1699/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
+
+      <p>To me, design is about bringing creativity and clarity together. My
+        favourite part of designing is testing it in front of users — seeing what
+        they understand and what they don’t. It is both thrilling and humbling to
+        have my intuitions challenged and see a design fail.</p>
+
+      <p>I take the work seriously, and believe that good ideas come from
+        ruthlessly dissing the bad ones first.</p>
+
+
+
+      <!-- Company, what I did there, and the mark on the right. No years:
+           the order carries the sequence on its own. -->
+      <ol class="history">
+        <li class="history-row history-row--now">
+          <span class="history-what">
+            <span class="history-where">Looking for my next stride</span>
+          </span>
+        </li>
+        <li class="history-row">
+          <span class="history-what">
+            <span class="history-where">Yulu</span>
+            <span class="history-role">Product Designer</span>
+          </span>
+          <img class="history-logo" src="assets/logos/yulu.png" alt="" width="40" height="40" loading="lazy">
+        </li>
+        <li class="history-row">
+          <span class="history-what">
+            <span class="history-where">Pocket FM</span>
+            <span class="history-role">Product Designer Intern</span>
+          </span>
+          <img class="history-logo" src="assets/logos/pocketfm.png" alt="" width="40" height="40" loading="lazy">
+        </li>
+        <li class="history-row">
+          <span class="history-what">
+            <span class="history-where">Red Baton</span>
+            <span class="history-role">UX Designer</span>
+          </span>
+          <img class="history-logo" src="assets/logos/redbaton.png" alt="" width="40" height="40" loading="lazy">
+        </li>
+        <li class="history-row">
+          <span class="history-what">
+            <span class="history-where">Clearisk</span>
+            <span class="history-role">Intern</span>
+          </span>
+          <img class="history-logo" src="assets/logos/clearisk.png" alt="" width="40" height="40" loading="lazy">
+        </li>
+      </ol>
+
     </div>
-  </div>
 
-  <div class="chit-chat">
-    <img class="chit-chat-blob" src="assets/mascot/blue05.png" alt="" width="360" height="384" decoding="async">
+    <img class="about-photo" src="assets/portrait.jpg" alt="Mridul Goyal"
+         width="676" height="900" loading="lazy" decoding="async">
+  </section>
 
-    <div class="chit-chat-body">
-      <p class="chit-chat-label">Let’s chit-chat.</p>
-
-      <a class="email" href="mailto:mridulgoyal1699@gmail.com">
-        <span>mridulgoyal1699@gmail.com</span>
-        <!-- fill is currentColor so the arrow tracks the link's colour. -->
-        <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-          <mask id="arrowMask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-            <rect width="24" height="24" fill="#D9D9D9"/>
-          </mask>
-          <g mask="url(#arrowMask)">
-            <path d="M16.145 7.80375L6.8123 17.127C6.6738 17.2653 6.4998 17.3329 6.2903 17.3298C6.08063 17.3266 5.90655 17.2558 5.76805 17.1173C5.62971 16.9788 5.56055 16.8063 5.56055 16.6C5.56055 16.3937 5.62971 16.2213 5.76805 16.0828L15.0913 6.75H6.89505C6.68255 6.75 6.50438 6.67808 6.36055 6.53425C6.21688 6.39042 6.14505 6.21225 6.14505 5.99975C6.14505 5.78708 6.21688 5.609 6.36055 5.4655C6.50438 5.32183 6.68255 5.25 6.89505 5.25H16.741C16.9972 5.25 17.2119 5.33658 17.385 5.50975C17.5584 5.68308 17.645 5.89775 17.645 6.15375V16C17.645 16.2125 17.5731 16.3906 17.4293 16.5343C17.2855 16.6781 17.1073 16.75 16.8948 16.75C16.6821 16.75 16.504 16.6781 16.3603 16.5343C16.2168 16.3906 16.145 16.2125 16.145 16V7.80375Z" fill="currentColor"/>
-          </g>
-        </svg>
-      </a>
-
-      <!-- fill is currentColor rather than the #757575 they were drawn with,
-           so each glyph takes its link's colour and darkens on hover with the
-           word beside it — the same way the email arrow above behaves. -->
-      <ul class="socials">
-        <li><a href="https://www.linkedin.com/in/mridulgoyal1699/" target="_blank" rel="noopener noreferrer">
-          <svg class="social-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M27 3H5C4.46957 3 3.96086 3.21071 3.58579 3.58579C3.21071 3.96086 3 4.46957 3 5V27C3 27.5304 3.21071 28.0391 3.58579 28.4142C3.96086 28.7893 4.46957 29 5 29H27C27.5304 29 28.0391 28.7893 28.4142 28.4142C28.7893 28.0391 29 27.5304 29 27V5C29 4.46957 28.7893 3.96086 28.4142 3.58579C28.0391 3.21071 27.5304 3 27 3ZM12 22C12 22.2652 11.8946 22.5196 11.7071 22.7071C11.5196 22.8946 11.2652 23 11 23C10.7348 23 10.4804 22.8946 10.2929 22.7071C10.1054 22.5196 10 22.2652 10 22V14C10 13.7348 10.1054 13.4804 10.2929 13.2929C10.4804 13.1054 10.7348 13 11 13C11.2652 13 11.5196 13.1054 11.7071 13.2929C11.8946 13.4804 12 13.7348 12 14V22ZM11 12C10.7033 12 10.4133 11.912 10.1666 11.7472C9.91997 11.5824 9.72771 11.3481 9.61418 11.074C9.50065 10.7999 9.47094 10.4983 9.52882 10.2074C9.5867 9.91639 9.72956 9.64912 9.93934 9.43934C10.1491 9.22956 10.4164 9.0867 10.7074 9.02882C10.9983 8.97094 11.2999 9.00065 11.574 9.11418C11.8481 9.22771 12.0824 9.41997 12.2472 9.66665C12.412 9.91332 12.5 10.2033 12.5 10.5C12.5 10.8978 12.342 11.2794 12.0607 11.5607C11.7794 11.842 11.3978 12 11 12ZM23 22C23 22.2652 22.8946 22.5196 22.7071 22.7071C22.5196 22.8946 22.2652 23 22 23C21.7348 23 21.4804 22.8946 21.2929 22.7071C21.1054 22.5196 21 22.2652 21 22V17.5C21 16.837 20.7366 16.2011 20.2678 15.7322C19.7989 15.2634 19.163 15 18.5 15C17.837 15 17.2011 15.2634 16.7322 15.7322C16.2634 16.2011 16 16.837 16 17.5V22C16 22.2652 15.8946 22.5196 15.7071 22.7071C15.5196 22.8946 15.2652 23 15 23C14.7348 23 14.4804 22.8946 14.2929 22.7071C14.1054 22.5196 14 22.2652 14 22V14C14.0012 13.7551 14.0923 13.5191 14.256 13.3369C14.4197 13.1546 14.6446 13.0388 14.688 13.0114C15.1314 12.9839 15.3764 13.0468 15.5765 13.188C15.7767 13.3292 15.918 13.539 15.9738 13.7775C16.6502 13.3186 17.4389 13.0526 18.2552 13.0081C19.0714 12.9637 19.8844 13.1424 20.6067 13.5251C21.329 13.9078 21.9335 14.48 22.3551 15.1803C22.7768 15.8806 22.9997 16.6825 23 17.5V22Z" fill="currentColor"/></svg>
-          <span>LinkedIn</span>
-        </a></li>
-        <li><a href="https://x.com/ginnidraws" target="_blank" rel="noopener noreferrer">
-          <svg class="social-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M26.8755 27.4813C26.7894 27.6381 26.6628 27.769 26.5089 27.8602C26.355 27.9514 26.1794 27.9997 26.0005 28H20.0005C19.8322 27.9999 19.6666 27.9574 19.5191 27.8764C19.3716 27.7953 19.247 27.6783 19.1567 27.5362L14.0955 19.5825L6.74049 27.6725C6.56119 27.8651 6.3132 27.9793 6.05029 27.9903C5.78738 28.0012 5.53074 27.9082 5.336 27.7312C5.14126 27.5542 5.02413 27.3076 5.00999 27.0448C4.99586 26.7821 5.08586 26.5243 5.26049 26.3275L12.9817 17.8275L5.15674 5.5375C5.06036 5.3863 5.00641 5.21198 5.00054 5.03278C4.99466 4.85357 5.03707 4.67609 5.12333 4.5189C5.20959 4.36172 5.33653 4.23062 5.49085 4.13932C5.64516 4.04803 5.82119 3.99991 6.00049 4H12.0005C12.1688 4.00005 12.3344 4.04258 12.4818 4.12365C12.6293 4.20471 12.754 4.32169 12.8442 4.46375L17.9055 12.4175L25.2605 4.3275C25.4398 4.1349 25.6878 4.02073 25.9507 4.00974C26.2136 3.99876 26.4702 4.09185 26.665 4.26882C26.8597 4.44579 26.9768 4.69239 26.991 4.95515C27.0051 5.21791 26.9151 5.47566 26.7405 5.6725L19.0192 14.1663L26.8442 26.4638C26.9401 26.615 26.9935 26.7892 26.999 26.9682C27.0045 27.1472 26.9619 27.3244 26.8755 27.4813Z" fill="currentColor"/></svg>
-          <span>Twitter</span>
-        </a></li>
-        <li><a href="https://dribbble.com/Mridulgoyal16/shots" target="_blank" rel="noopener noreferrer">
-          <svg class="social-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.66 4.60747C11.5794 4.55759 11.5146 4.48579 11.4732 4.40047C11.4318 4.31515 11.4155 4.21982 11.4263 4.1256C11.437 4.03138 11.4743 3.94215 11.5339 3.86834C11.5934 3.79453 11.6727 3.73917 11.7625 3.70872C13.5863 3.08034 15.527 2.86592 17.444 3.08106C19.3609 3.29619 21.2059 3.93546 22.845 4.95247C22.9044 4.98992 22.9552 5.03946 22.9942 5.09787C23.0332 5.15627 23.0594 5.22224 23.0712 5.29146C23.083 5.36068 23.0801 5.4316 23.0627 5.49962C23.0452 5.56764 23.0136 5.63122 22.97 5.68622C21.5227 7.53569 19.7478 9.1034 17.7338 10.3112C16.1068 8.02655 14.0423 6.08779 11.66 4.60747ZM15.9488 11.25C14.1231 8.75885 11.7213 6.74692 8.94875 5.38622C8.86936 5.34767 8.78106 5.33115 8.6931 5.33841C8.60514 5.34567 8.52075 5.37643 8.44875 5.42747C6.20423 7.03298 4.52638 9.30862 3.65625 11.9275C3.63439 11.9944 3.62693 12.0653 3.63435 12.1353C3.64177 12.2054 3.66391 12.2731 3.69931 12.334C3.73472 12.3948 3.78259 12.4476 3.83979 12.4887C3.897 12.5298 3.96224 12.5583 4.03125 12.5725C5.33595 12.8537 6.66659 12.997 8.00125 13C10.7461 13.0015 13.4583 12.4043 15.9488 11.25ZM28.9238 14.5862C28.6059 11.6869 27.3205 8.97917 25.275 6.89997C25.2251 6.84931 25.165 6.80986 25.0987 6.78427C25.0324 6.75867 24.9614 6.74751 24.8904 6.75153C24.8194 6.75555 24.7501 6.77466 24.6871 6.80759C24.6241 6.84052 24.5688 6.8865 24.525 6.94247C22.943 8.95795 21.0078 10.6691 18.8138 11.9925C19.4992 13.1799 20.0665 14.4318 20.5075 15.73C22.2984 15.2445 24.1458 14.999 26.0013 15C26.7948 15 27.5877 15.0447 28.3763 15.1337C28.4496 15.141 28.5237 15.132 28.5932 15.1074C28.6627 15.0827 28.7259 15.0429 28.7782 14.991C28.8306 14.939 28.8707 14.8761 28.8959 14.8068C28.9211 14.7374 28.9306 14.6634 28.9238 14.59V14.5862ZM21.06 17.6487C21.4305 19.2248 21.6172 20.8385 21.6163 22.4575C21.6155 24.0071 21.4432 25.552 21.1025 27.0637C21.0807 27.1563 21.0858 27.2532 21.1171 27.343C21.1485 27.4328 21.2048 27.5118 21.2795 27.5707C21.3542 27.6297 21.4441 27.6661 21.5387 27.6757C21.6334 27.6853 21.7288 27.6677 21.8138 27.625C23.7096 26.6739 25.3447 25.2745 26.577 23.5481C27.8093 21.8218 28.6015 19.8207 28.885 17.7187C28.8936 17.6532 28.8891 17.5866 28.8717 17.5228C28.8544 17.459 28.8246 17.3993 28.784 17.3471C28.7434 17.2949 28.6929 17.2512 28.6354 17.2187C28.5778 17.1862 28.5144 17.1653 28.4488 17.1575C25.9768 16.8393 23.4665 17.0092 21.06 17.6575V17.6487ZM18.605 16.3425C18.202 15.1605 17.6832 14.0212 17.0563 12.9412C14.2308 14.2986 11.1359 15.0023 8.00125 15C6.536 15.0001 5.07474 14.8471 3.64125 14.5437C3.57209 14.5291 3.50062 14.5294 3.43155 14.5444C3.36249 14.5595 3.2974 14.589 3.24059 14.6311C3.18377 14.6731 3.13652 14.7267 3.10194 14.7884C3.06736 14.85 3.04625 14.9183 3.04 14.9887C3.01417 15.3221 3.00083 15.6591 3 16C2.99934 17.78 3.36526 19.5412 4.07494 21.1737C4.78462 22.8062 5.82287 24.275 7.125 25.4887C7.17993 25.5391 7.24541 25.5765 7.31666 25.5983C7.38791 25.6201 7.46313 25.6256 7.53681 25.6146C7.6105 25.6036 7.68079 25.5762 7.74254 25.5346C7.8043 25.4929 7.85596 25.4379 7.89375 25.3737C10.3335 21.2339 14.1118 18.0496 18.605 16.3462V16.3425ZM9.4625 26.6562C9.42964 26.7136 9.40849 26.7769 9.40026 26.8425C9.39203 26.9081 9.39689 26.9747 9.41456 27.0384C9.43223 27.1021 9.46236 27.1616 9.5032 27.2136C9.54404 27.2656 9.59479 27.309 9.6525 27.3412C12.2667 28.8069 15.3073 29.3232 18.2588 28.8025C18.3466 28.7872 18.4285 28.7482 18.4959 28.6899C18.5633 28.6315 18.6135 28.5559 18.6413 28.4712C19.2859 26.533 19.6151 24.5038 19.6163 22.4612C19.6165 21.054 19.4597 19.6512 19.1488 18.2787C15.0529 19.8746 11.6321 22.8332 9.4625 26.6562Z" fill="currentColor"/></svg>
-          <span>Dribbble</span>
-        </a></li>
-      </ul>
-    </div>
-  </div>
-
-</section>
 </main>
 
-<script src="script.js?v=158"></script>
+<script src="script.js?v=159"></script>
 </body>
 </html>
