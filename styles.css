@@ -257,8 +257,15 @@ img { max-width: 100%; }
 
 /* The column ---------------------------------------------------- */
 
+/* The cap is back on main: a card that ran to the window's own gutter sat
+   283px in on the left and 24px on the right, which read as lopsided. Equal
+   insets both sides means the column's width, so the pictures are one per
+   row but no wider than the text above them. */
 main {
   margin-left: var(--col);
+  /* Mirrors the left. Without it the right side was only the body's 24px,
+     so the column sat 283 in on one side and 234 on the other. */
+  margin-right: var(--col);
   max-width: var(--col-max);
   padding-top: var(--main-top);
 }
@@ -358,10 +365,12 @@ main {
 
 .panel[hidden] { display: none; }
 
+/* One per row. The picture gets the full measure, so the row gap has to
+   grow with it — at 56px two of these read as one long strip. */
 .projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px 40px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 88px;
   margin: 72px 0 0;
   padding: 0;
   list-style: none;
@@ -375,7 +384,13 @@ main {
 
 .project-shot {
   display: block;
+  border-radius: 12px;
+  /* The clip the radius needs — the picture inside also scales on hover, and
+     without this it would grow past the rounded corners. */
   overflow: hidden;
+  /* Safari leaves the corners ragged when a transformed child is clipped by
+     a rounded parent; its own stacking context fixes that. */
+  isolation: isolate;
   background: #ffffff;
   /* The pictures are 4:3; the frame crops to a wider sliver so the row of
      them reads as a band rather than five separate boxes. */
@@ -417,8 +432,10 @@ main {
 
 .project-link:hover .project-name,
 .project-link:focus-visible .project-name { color: var(--accent); }
+/* --ink-55, the same weight the unselected tabs carry: at 35% the company
+   and the status read as a caption rather than part of the line. */
 .project-sep,
-.project-note { color: var(--ink-35); }
+.project-note { color: var(--ink-55); }
 
 .project-link:focus-visible {
   outline: 2px solid var(--accent);
