@@ -345,10 +345,12 @@ main {
   color: var(--ink-35);
 }
 
+/* Full ink: these are the answers. The labels above them stay quiet, which
+   is what separates the two. */
 .meta dd {
   margin: 0;
   font-size: 15px;
-  color: var(--ink-55);
+  color: var(--ink);
 }
 
 
