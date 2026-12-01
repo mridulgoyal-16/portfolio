@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=184">
+<link rel="stylesheet" href="styles.css?v=186">
 </head>
 <body>
 
@@ -39,15 +39,15 @@
 <nav class="rail" id="rail" role="tablist" aria-label="Sections">
   <button class="rail-item" type="button" role="tab" id="tab-work"
           aria-controls="panel-work" aria-selected="true">Work</button>
-  <button class="rail-item" type="button" role="tab" id="tab-visuals"
-          aria-controls="panel-visuals" aria-selected="false">Visuals</button>
+  <button class="rail-item" type="button" role="tab" id="tab-fun"
+          aria-controls="panel-fun" aria-selected="false">Fun</button>
   <button class="rail-item" type="button" role="tab" id="tab-about"
           aria-controls="panel-about" aria-selected="false">About</button>
 </nav>
 
 <main id="main">
 
-  <!-- The hero belongs to Work, not to the page: Visuals and About open on
+  <!-- The hero belongs to Work, not to the page: Fun and About open on
        their own content rather than scrolling past this every time. -->
   <div class="hero" id="hero">
   <!-- Two parts of one continuous sentence: the first half never moves, the
@@ -168,11 +168,11 @@
     </ul>
   </section>
 
-  <!-- Visuals ---------------------------------------------------- -->
-  <section class="panel" id="panel-visuals" role="tabpanel" aria-labelledby="tab-visuals" hidden>
+  <!-- Fun --------------------------------------------------------- -->
+  <section class="panel" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun" hidden>
     <!-- Filters. Only "All" does anything for now — the rest are marked
          disabled so they are not announced as working controls. -->
-    <div class="filters" role="group" aria-label="Filter visuals">
+    <div class="filters" role="group" aria-label="Filter work">
       <button class="filter is-on" type="button" data-cursor="Show all">All</button>
       <button class="filter" type="button" disabled>Comic</button>
       <button class="filter" type="button" disabled>Illustrations</button>
@@ -238,7 +238,7 @@
         <li class="history-row">
           <span class="history-what">
             <span class="history-where">Pocket FM</span>
-            <span class="history-role">Product Designer Intern</span>
+            <span class="history-role">Associate Product Designer</span>
           </span>
           <img class="history-logo" src="assets/logos/pocketfm.png" alt="" width="40" height="40" loading="lazy">
         </li>
@@ -271,6 +271,6 @@
 
 </main>
 
-<script src="script.js?v=184"></script>
+<script src="script.js?v=186"></script>
 </body>
 </html>

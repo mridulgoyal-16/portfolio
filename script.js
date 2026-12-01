@@ -133,7 +133,7 @@
 
 
 /* ---------------------------------------------------------------
-   Sections. Work, Visuals and About are tabs over one column; the
+   Sections. Work, Fun and About are tabs over one column; the
    choice is mirrored into the URL hash so a section can be linked to
    and survives a reload.
    --------------------------------------------------------------- */
