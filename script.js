@@ -188,6 +188,52 @@
 
 
 /* ---------------------------------------------------------------
+   The gallery filters. One kind at a time — there is no "all" — so
+   the panel opens on the comics and the rest is a click away.
+   --------------------------------------------------------------- */
+
+(function () {
+  "use strict";
+
+  var filters = Array.prototype.slice.call(document.querySelectorAll(".filter[data-filter]"));
+  var items   = Array.prototype.slice.call(document.querySelectorAll(".gallery li[data-kind]"));
+  var empty   = document.querySelector(".gallery-empty");
+  if (!filters.length || !items.length) return;
+
+  function show(kind) {
+    var found = 0;
+
+    items.forEach(function (item) {
+      var on = item.getAttribute("data-kind") === kind;
+      item.hidden = !on;
+      if (on) found++;
+    });
+
+    // A filter with nothing behind it still has to say something, or the
+    // page just looks broken below the buttons.
+    if (empty) empty.hidden = found > 0;
+
+    filters.forEach(function (button) {
+      var on = button.getAttribute("data-filter") === kind;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  filters.forEach(function (button) {
+    button.addEventListener("click", function () {
+      show(button.getAttribute("data-filter"));
+    });
+  });
+
+  // Start on whichever button the markup marked, so the opening state is
+  // decided in one place rather than hard-coded twice.
+  var first = document.querySelector(".filter.is-on[data-filter]") || filters[0];
+  show(first.getAttribute("data-filter"));
+})();
+
+
+/* ---------------------------------------------------------------
    The rolling half of the headline. One phrase at a time, inside a
    box the sizer holds open so the sentence never re-wraps.
    --------------------------------------------------------------- */

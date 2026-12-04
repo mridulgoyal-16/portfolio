@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=186">
+<link rel="stylesheet" href="styles.css?v=187">
 </head>
 <body>
 
@@ -170,32 +170,42 @@
 
   <!-- Fun --------------------------------------------------------- -->
   <section class="panel" id="panel-fun" role="tabpanel" aria-labelledby="tab-fun" hidden>
-    <!-- Filters. Only "All" does anything for now — the rest are marked
-         disabled so they are not announced as working controls. -->
-    <div class="filters" role="group" aria-label="Filter work">
-      <button class="filter is-on" type="button" data-cursor="Show all">All</button>
-      <button class="filter" type="button" disabled>Comic</button>
-      <button class="filter" type="button" disabled>Illustrations</button>
-      <button class="filter" type="button" disabled>UI interactions</button>
+    <!-- Filters. One is always on — there is no "all", so the panel opens
+         on the comics rather than on everything at once. "UI interactions"
+         has nothing behind it yet and says so when picked. -->
+    <div class="filters" role="group" aria-label="Filter visuals">
+      <button class="filter is-on" type="button" data-filter="comic"
+              aria-pressed="true" data-cursor="Show comics">Comic</button>
+      <button class="filter" type="button" data-filter="illustration"
+              aria-pressed="false" data-cursor="Show illustrations">Illustrations</button>
+      <button class="filter" type="button" data-filter="ui"
+              aria-pressed="false" data-cursor="Coming soon">UI interactions</button>
     </div>
 
+    <!-- Every image carries its own kind; the filter hides the rest rather
+         than rebuilding the list, so nothing reloads when you switch. -->
     <ul class="gallery">
-      <li><img src="assets/visuals/v01.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v02.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v03.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v04.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v05.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v06.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v07.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v08.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v09.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v10.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v11.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v12.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v13.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v14.jpg" alt="" loading="lazy" decoding="async"></li>
-      <li><img src="assets/visuals/v15.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v01.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v02.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v03.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v04.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v05.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v06.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="comic"><img src="assets/visuals/v07.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="comic"><img src="assets/visuals/v08.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="comic"><img src="assets/visuals/v09.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="comic"><img src="assets/visuals/v10.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v11.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v12.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="illustration"><img src="assets/visuals/v13.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="comic"><img src="assets/visuals/v14.jpg" alt="" loading="lazy" decoding="async"></li>
+      <li data-kind="comic"><img src="assets/visuals/v15.jpg" alt="" loading="lazy" decoding="async"></li>
     </ul>
+
+    <!-- Shown only when the chosen filter matches nothing. aria-live so the
+         change is announced; without it a screen reader just finds a list
+         that went quiet. -->
+    <p class="gallery-empty" aria-live="polite" hidden>Coming soon</p>
   </section>
 
   <!-- About ------------------------------------------------------ -->
@@ -271,6 +281,6 @@
 
 </main>
 
-<script src="script.js?v=186"></script>
+<script src="script.js?v=187"></script>
 </body>
 </html>
