@@ -197,11 +197,17 @@
 
   var filters = Array.prototype.slice.call(document.querySelectorAll(".filter[data-filter]"));
   var items   = Array.prototype.slice.call(document.querySelectorAll(".gallery li[data-kind]"));
+  var gallery = document.querySelector(".gallery");
   var empty   = document.querySelector(".gallery-empty");
   if (!filters.length || !items.length) return;
 
   function show(kind) {
     var found = 0;
+
+    // The kind goes on the list itself so the stylesheet can lay each one
+    // out on its own terms — the comics need a wider column than the
+    // illustrations do.
+    if (gallery) gallery.setAttribute("data-showing", kind);
 
     items.forEach(function (item) {
       var on = item.getAttribute("data-kind") === kind;

@@ -466,6 +466,14 @@ main {
   height: auto;
 }
 
+/* The comics are hand-lettered, and the lettering does not survive being
+   shrunk to a third of the measure — so they run two to a row while the
+   illustrations, which carry no text, stay at three. Scoped above 900 so
+   the narrow breakpoints below still have the last word. */
+@media (min-width: 901px) {
+  .gallery[data-showing="comic"] { column-count: 2; }
+}
+
 
 /* About -------------------------------------------------------- */
 
