@@ -677,8 +677,12 @@ main {
     height: 2px;
   }
 
+  /* Both margins go, not just the left. Releasing one of them left the
+     column 24px in on the left and 92px in on the right, so every picture
+     stopped short of the edge it should have reached. */
   main {
     margin-left: 0;
+    margin-right: 0;
     max-width: none;
     padding-top: 56px;
   }
@@ -708,6 +712,14 @@ main {
   .meta { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .gallery { column-count: 1; }
+
+  /* Three filters on one line is the whole point of the row — split across
+     two it stops reading as a set of choices. "UI interactions" is the long
+     one, so the type and the padding come in just enough to keep all three
+     side by side on a 320px screen. They can still wrap below that rather
+     than push the page sideways. */
+  .filters { gap: 4px; }
+  .filter  { padding: 6px 10px; font-size: 14px; }
 }
 
 /* The second line sits under the first with a little air, so "Worked with
